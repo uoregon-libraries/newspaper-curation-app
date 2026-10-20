@@ -88,8 +88,14 @@ func curate(u *models.User, i *models.Issue) error {
 	if err != nil {
 		return err
 	}
-	for range pages {
-		i.PageLabels = append(i.PageLabels, "0")
+	// Leave the first page unlabeled (like a cover page), then use section-style
+	// labels so no label matches its page's sequence number
+	for n := range pages {
+		var label = "0"
+		if n > 0 {
+			label = fmt.Sprintf("A%d", n)
+		}
+		i.PageLabels = append(i.PageLabels, label)
 	}
 
 	err = jobs.QueueIssueForMetadataReview(i, u)

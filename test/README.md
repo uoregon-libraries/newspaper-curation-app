@@ -203,6 +203,9 @@ review, two harness commands stand in for curators and reviewers:
 Once those jobs run, issues will be ready for batching via the standard
 `queue-batches` command (`cli queue-batches`).
 
+Dummy page labels leave the first page unlabeled and label the rest "A1",
+"A2", "A3", etc.
+
 ### Reports
 
 `harness report --name <name>` writes `test/<name>-report`: a list of every
