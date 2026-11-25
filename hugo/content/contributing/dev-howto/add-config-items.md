@@ -31,10 +31,13 @@ settings:
   containers: add an `NCA_<SETTING>` entry to `x-nca-env` in `compose.yml`,
   interpolated from a variable documented in `.env.example`. Only binary
   paths, workflow paths, template paths, and internal service addresses stay
-  unexposed, since the image and `compose.yml` fix those. Use `:?` if there's
-  no sane default, so the stack refuses to start without it. A default can't
-  contain `}` (podman-compose ends it there), so a value like
-  `{{lccn}}/marc.xml` has to be required, with its value in `.env.example`.
+  unexposed, since the image and `compose.yml` fix those. Make it required
+  (`${X:?X must be set}`), with its value in `.env.example`, rather than
+  giving it a default in `compose.yml`, so the stack refuses to start without
+  it and its default lives in one place. Only use a `:-` default when leaving
+  the value out has a meaning of its own (e.g., `NCA_DEBUG` is off unless
+  somebody turns it on). A default can't contain `}` (podman-compose ends it
+  there), so a value like `{{lccn}}/marc.xml` can't have one anyway.
 
 Notes:
 
