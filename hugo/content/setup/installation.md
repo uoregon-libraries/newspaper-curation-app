@@ -11,6 +11,27 @@ production server. Please see our [Development Guide][dev-guide].
 
 [dev-guide]: <{{% ref "/contributing/dev-guide" %}}>
 
+## Compose
+
+**Please note**: NCA has a container setup (podman compose) that runs the
+whole suite, including a pair of demo ONI stacks for NCA to load batches into.
+It's how we develop NCA, and it's built to run production as well, though we
+haven't moved our own production systems to it yet. See
+[Containers][containers] for details, and the [compose.yml][compose.yml] and
+[docker directory][docker-dir] on GitHub.
+
+The rest of this page covers a manual (bare metal) installation. Even if you
+go that route, the container setup is helpful for understanding the full stack
+and its configuration.
+
+*The manual install may not be directly supported for too much longer, as it's
+getting complicated and brittle, and different versions of the many
+dependencies can cause weird discrepancies in two otherwise equivalent stacks.*
+
+[containers]: <{{% ref "containers" %}}>
+[compose.yml]: <https://github.com/uoregon-libraries/newspaper-curation-app/blob/main/compose.yml>
+[docker-dir]: <https://github.com/uoregon-libraries/newspaper-curation-app/tree/main/docker>
+
 ## Preliminary Setup
 
 Manual installation has several prerequisites:
@@ -35,21 +56,6 @@ Manual installation has several prerequisites:
 
 [oni]: <https://github.com/open-oni/open-oni>
 [agent]: <https://github.com/open-oni/oni-agent>
-
-**Please note**: NCA has a container setup (podman compose) that runs the
-whole suite, including a pair of demo ONI stacks for NCA to load batches into.
-It's how we develop NCA, and it's built to run production as well, though we
-haven't moved our own production systems to it yet. See
-[Containers][containers] for details, and the [compose.yml][compose.yml] and
-[docker directory][docker-dir] on GitHub.
-
-[containers]: <{{% ref "containers" %}}>
-[compose.yml]: <https://github.com/uoregon-libraries/newspaper-curation-app/blob/main/compose.yml>
-[docker-dir]: <https://github.com/uoregon-libraries/newspaper-curation-app/tree/main/docker>
-
-The rest of this page covers a manual (bare metal) installation. Even if you
-go that route, the container setup is helpful for understanding the full stack
-and its configuration.
 
 ## Compile
 

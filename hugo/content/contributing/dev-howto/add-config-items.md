@@ -25,19 +25,23 @@ settings:
   the raw setting and set the config field accordingly.
 - Open `settings-example` and add the setting with some documentation
   (bash-style comments) explaning what it does and how it should be used. When
-  you can, make sure the default "just works" in the container setup: the NCA
-  image uses `settings-example` as its settings file.
-- If the setting could differ between environments, expose it to the
-  containers: add an `NCA_<SETTING>` entry to `x-nca-env` in `compose.yml`,
-  interpolated from a variable documented in `.env.example`. Only binary
-  paths, workflow paths, template paths, and internal service addresses stay
-  unexposed, since the image and `compose.yml` fix those. Make it required
-  (`${X:?X must be set}`), with its value in `.env.example`, rather than
-  giving it a default in `compose.yml`, so the stack refuses to start without
-  it and its default lives in one place. Only use a `:-` default when leaving
-  the value out has a meaning of its own (e.g., `NCA_DEBUG` is off unless
-  somebody turns it on). A default can't contain `}` (podman-compose ends it
-  there), so a value like `{{lccn}}/marc.xml` can't have one anyway.
+  you can, make sure the default "just works" in the container setup.
+
+If a setting could differ between *containerized* environments, expose it to
+the containers. Deciding what might differ can be tricky, but most settings can
+differ. The ones that can't are things that we bake into the compose stack:
+paths to binaries, hostnames, etc. Those need to be configurable on VMs, but
+within containers we can hard-code them since the stack is wrapping up the
+internal network and tooling.
+
+When a new setting needs to be exposed:
+
+- Add an `NCA_<SETTING>` entry to `x-nca-env` in `compose.yml`,
+  interpolated from a variable documented in `.env.example`
+- In most cases, make the setting required, e.g., `${X:?X must be set}`. We
+  only want defaults when the default is far and away the most common option,
+  or adds some safety to a production stack. e.g., `NCA_DEBUG` makes sense to
+  always be off so somebody has to make a choice to turn it on.
 
 Notes:
 
@@ -46,8 +50,8 @@ Notes:
   least 1.
 - If you add a workflow path, add it to `emptyWorkflowDirs` in
   [`test/harness/sources.go`][2], so loading test issues empties it. Give its
-  setting the `path,create` type, like the other workflow paths, so NCA
-  creates the directory.
+  setting the `path,create` type, like the other workflow paths, so NCA creates
+  the directory.
 
 [1]: <https://github.com/uoregon-libraries/newspaper-curation-app/blob/main/src/config/config.go>
 [2]: <https://github.com/uoregon-libraries/newspaper-curation-app/blob/main/test/harness/sources.go>

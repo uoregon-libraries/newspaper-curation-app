@@ -15,15 +15,14 @@ all times, several binaries you'll need to use occasionally for regular tasks,
 and of course the various external services (such as a IIIF server, SFTP
 server, MySQL / MariaDB, Apache / nginx, Open ONI and the ONI Agent, etc.).
 
-NCA's container setup (see [Containers][containers]) runs all of this with
-podman compose. It's what we use for development, and is built to be usable in
-production, though it hasn't been proven there yet. Its demo ONI stacks are
-for development only; production NCA talks to your real ONI servers.
+NCA's container setup (see [Containers][containers]) runs all these things
+(including the ONI stacks for local dev), and is on the way to being the
+production setup as well (but we're not there yet).
 
 A bare-metal, manual installation is fairly easy to set up as well. Manual
 installations are described in the [installation][installation] documentation,
-and can be reverse-engineered by reading the container files, especially if
-you're on a Redhat / CentOS / RockyLinux setup.
+but as we phase that support out, the best way to learn how all the services
+work will be to look at the container setup and reverse-engineer it.
 
 [containers]: <{{% ref "containers" %}}>
 [installation]: <{{% ref "installation" %}}>

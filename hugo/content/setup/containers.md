@@ -4,13 +4,14 @@ weight: 25
 description: Running NCA with podman compose
 ---
 
-NCA's compose setup runs the whole suite in containers. It's how we develop
-NCA (see the [Developer's Guide][dev-guide] for dev-specific setup), and it's
-built so production can use the same files with different configuration.
+NCA's compose setup runs the whole suite in containers. All dev is
+containerized (see the [Developer's Guide][dev-guide] for dev-specific setup),
+and production will be, too. Eventually.
 
 **We haven't moved our own production systems to this setup yet.** It's
-designed with production in mind, but treat this page as a starting point, not
-a proven recipe.
+designed with production in mind, but treat this page as a starting point!
+These docs were AI-generated and haven't been used by us yet to know what to
+trim or rewrite.
 
 [dev-guide]: <{{% ref "/contributing/dev-guide" %}}>
 

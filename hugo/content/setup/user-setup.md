@@ -50,8 +50,10 @@ should never use the `--debug` flag in a production environment.
 
 ## Development
 
-The dev stack runs the server in debug mode (`NCA_DEBUG=true` in `.env`).
-Assuming you follow the [development guide's][dev-guide] instructions, you'll
-always be in debug mode and able to fake any login, including sysop.
+For development use, the default podman dev setup runs the server in debug
+mode. Assuming you follow the [development guide's][dev-guide] instructions,
+you'll always be in debug mode and able to fake any login, including sysop.
+
+(you can manually force debug mode via `NCA_DEBUG=true` in `.env`).
 
 [dev-guide]: <{{% ref "/contributing/dev-guide" %}}>
