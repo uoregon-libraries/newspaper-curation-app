@@ -4,259 +4,226 @@ weight: 10
 description: Developing on NCA
 ---
 
-It is assumed developers will use Docker for dependencies outside this
-repository: ONI (staging and production, and services for both), database, RAIS
-(IIIF server), the ONI Agents (staging and production), and SFTPGo. The rest of
-the tools are most easily installed locally, and the NCA binaries themselves
-are in fact easier by far to install locally versus building them in an image
-when code changes.
+Development happens entirely in containers, and preferably in podman-compose.
+With NCA, the various derivative tools, two separate ONI instances and *their*
+dependencies... it just gets weird to not encapsulate the whole thing in a
+giant containerized stack.
 
-## Requirements / Setup
+You can mount the project into the NCA containers to speed up the
+edit-compile-test loop. On restart, containers recompile what they need to run,
+so `podman compose restart web` is more or less the same process as running it
+locally and doing `CTRL+C`, `make`, and `./bin/server ...`, and just about as
+fast. See the compose override example.
 
-### Local dependencies
+## Requirements
 
-- A supported version of [Go](https://golang.org/dl/) (e.g., if 1.16 is the
-  latest, you want 1.15 or 1.16)
-- Install [Docker CE](https://docs.docker.com/install/), which will give you
-  the `docker` and `docker compose` commands.
-
-If you choose not to compile on your host machine, you will have a slightly
-simpler initial install, but there are a few considerations as you edit and
-test the code. See [Not Compiling Locally](/contributing/not-compiling-locally).
+- [Podman](https://podman.io/) and
+  [podman-compose](https://github.com/containers/podman-compose) 1.6.0 or newer
+  (older versions ignore `COMPOSE_PROFILES`; see [Profiles](#profiles)). The
+  scripts (`scripts/reset`, `scripts/savepoint`, and the test stack's) call
+  podman directly, and rely on rootless podman to keep container-written files
+  on your host owned by you. Docker isn't directly supported anymore.
+- Optionally, a supported version of [Go](https://golang.org/dl/), for editor
+  tooling, running `make validate` / `make test` outside a container, etc. NCA
+  itself is compiled in its containers.
 
 ## Environment Setup
 
-In all cases you'll need the NCA code repository:
+Get the code:
 
 ```bash
 git clone git@github.com:uoregon-libraries/newspaper-curation-app.git nca
 cd nca
 ```
 
-You don't have to specify "nca" as the destination; I just find it easier to
-use than the full name. When reading the documentation, if you don't call it
-"nca", make sure you mentally replace references to that directory / app name.
+*(Note that you don't **have** to call the directory "nca", but docs are written
+assuming you will)*
 
-### Hybrid Developer
-
-As mentioned before, Docker is the preferred method *for the external services
-only*. The various command-line tools, including NCA, should just be installed
-locally.
-
-If you want to go fully local on baremetal, it shouldn't be too difficult, but
-you'll need to set up everything yourself, including ONI, and configure
-everything manually.
-
-#### Configuration
-
-##### Paths
-
-*All paths in the settings file* need to point to your local filesystem. The
-various NCA workflow paths need to point to the `test/fakemount` directory.
-Here are some examples:
-
-- `APP_ROOT="/home/jechols/nca"`
-- `WORKFLOW_PATH="/home/jechols/nca/test/fakemount/workflow"`
-- `METS_XML_TEMPLATE_PATH="/home/jechols/nca/templates/xml/mets.go.html"`
-
-Make sure you edit your settings file and adjust *all paths*, not just those
-shown above!
-
-The settings file's "command" paths must match the path on your local system:
-`GHOSTSCRIPT`, `OPJ_COMPRESS`, etc. The defaults work in most cases, but you
-may need to change things to use a local install of some commands, for
-instance, or if you're testing in an environment where your `PATH` won't point
-to the installed tools.
-
-##### Docker Services
-
-Start by copying the included `compose.override-hybrid-example.yml` file to
-`compose.override.yml`. The example has everything needed to run the full stack
-locally with minimal fuss.
-
-`compose.override.yml` must expose RAIS ("iiif"), mysql, both oni-agents, and
-SFTPGo to the local server via "ports" declarations, and settings need to
-reflect these values. It is also useful to expose the oni web services for
-testing that NCA is sending the batches to the right ONI instance.
-
-For example, if you use the hybrid compose override values as-is, the critical
-settings would look like this:
-
-```
-IIIF_BASE_URL=http://localhost:12415/images/iiif
-STAGING_NEWS_WEBROOT="http://localhost:8082"
-DB_HOST="127.0.0.1"
-DB_PORT=3306
-DB_USER="nca"
-DB_PASSWORD="nca"
-DB_DATABASE="nca"
-SFTPGO_API_URL="http://localhost:8081/api/v2"
-STAGING_AGENT="localhost:2223"
-PRODUCTION_AGENT="localhost:2222"
-```
-
-Unfortunately, `NEWS_WEBROOT` needs to be set to a running ONI instance that
-has the JSON endpoints patched, which isn't in a vanilla ONI instance. NCA
-requires those APIs to pull live issue data, and will not run if you try to
-point to a vanilla ONI setup.
-
-##### NCA Web Server
-
-`WEBROOT` should just be localhost and whatever port you want. e.g.,
-`WEBROOT="http://localhost:3333"`. The port must reflect the port NCA listens
-to, as configured in the `BIND_ADDRESS`.
-
-#### Local Development Aliases
-
-A handy script, `scripts/localdev.sh`, has been provided for easier development
-and testing. Using it via `source` will expose several useful functions for
-easing a more local development environment. Docker is still expected for the
-various external services, but the NCA applications will be completely local.
-
-For this to work, however:
-
-- You should read and understand the Docker image definitions
-- You must install the command-line tools locally:
-  - poppler utils
-  - openjpeg
-  - Graphics Magick
-  - GhostScript
-- You should have a solid understanding of how NCA works: which binaries do
-  what, the overall workflow both at a high-level and a technical level, etc.
-- You should have a decent understanding of bash so you can read through and
-  understand how to use `localdev.sh`.
-- You must be comfortable working with docker on the command line.
-
-For development, you will need to know about the following functions exposed by
-the script:
-
-- `resetdb` initializes the database to prepare for NCA development from a
-  "clean slate":
-  - Deletes the stack, including database volumes
-  - Starts up key services (*db, iiif, sftpgo, and oni services*)
-  - Once the database is ready, runs the DB migrations and ingests basic seed
-    data that helps our test data repo.
-- `migrate` can be run standalone if you don't have seed data and just need to
-  get the database migrations run
-- `server` prepares, compiles, and runs the HTTP server:
-  - Starts up the necessary pieces of the docker stack (see above)
-  - Provisions a valid SFTPGo key in your `settings` file
-  - Compiles the HTTP server in case any changes have been made to the source
-  - Runs the server in debug mode
-- `workers` prepares and starts the job runner:
-  - Starts up key docker services (see above)
-  - Compiles `run-jobs` in case the source code changed
-  - Runs the standard "watchall" subcommand for the job runner
-
-These functions are simply added to your bash environment the moment you
-`source scripts/localdev.sh`, meaning you can simply type `server` and the
-server will start up.
-
-The script exposes a lot of other functions developers generally won't need.
-Some are only meant for use in testing, and some are mostly for use by the
-script itself and won't be documented. Reading through the script may still be
-useful to better understand how it works in case you want to run some commands
-manually.
-
-### Docker With Local Compilation
-
-**This is not recommended**, because it can be easy to get things "out of
-sync", such as when your host system has a different architecture from the
-docker image (in which case the compiled binaries won't run) or the compiled
-binaries aren't mounted inside the container properly (in which case you could
-be running a different version of the code than you're editing).
-
-This approach also doesn't match the recommended production setup, where docker
-isn't used for any of the stack.
-
-However, this approach can be easier than the "hybrid" approach above if you
-don't want to deal with all the command-line tool installs (openjpeg, poppler,
-graphicsmagick, ghostscript) and figuring out the various docker settings to
-expose the services NCA needs (database, sftpgo, oni-agent, IIIF).
-
-#### Copy docker configuration
-
-    cp compose.override-example.yml compose.override.yml
-
-You'll have to figure out setting up binary mounts on your own, as the example
-file is built in a more "production-like" approach, where everything is built
-and run in a container.
-
-#### Compile
+### Configure
 
 ```bash
-make
+cp .env.example .env
+cp compose.override.example.yml compose.override.yml
 ```
 
-Binaries have to be built before starting up docker if you are mounting them
-into the container.
+- `.env` holds all environment-specific configuration: URLs, credentials, which
+  optional services run, etc. Its defaults are meant for dev, and may just work
+  without changes, *but read through it just in case*.
+- `compose.override.yml` is only for structural changes: which services expose
+  ports, host directories for volumes, and the dev build target. Never put env
+  vars here, never put config here. If `.env` doesn't expose something you
+  need, add it to `compose.yml` and `.env.example`.
 
-#### Get all images
+**Note**: variables exported in your shell *silently override `.env`*, so watch
+out for collisions (e.g., a `DB_PASSWORD` from some other project).
+
+### Start the stack
 
 ```bash
-docker compose build
-docker compose pull
+mkdir -p DEV-VOLS/news DEV-VOLS/batches DEV-VOLS/issue-cache
+podman compose up -d
 ```
 
-Building the images will take a little while. Grab some coffee.
+The example override binds volumes to directories in `DEV-VOLS`, which have
+to exist before the stack starts: podman won't create them. The first `up`
+builds the images, which is slow. NCA migrates its database whenever it
+starts.
 
-Note that once everything has been built, further builds will be quick as
-docker will cache the expensive operations (updating the `dnf` cache,
-downloading and installing dependencies, etc) and only update what has changed
-(e.g., NCA source code).
+Once it's up, with `.env.example`'s ports:
 
-#### Start the stack
+- NCA: <http://localhost:3333/nca>. Dev runs in debug mode
+  (`NCA_DEBUG=true`), so you pick who you are with a query parameter: e.g.,
+  <http://localhost:3333/nca?debuguser=sysop>.
+- ONI production: <http://localhost:8080>, and staging:
+  <http://localhost:8082>
+- SFTPGo's web admin: <http://localhost:8081> (login "admin", password
+  "password")
 
-Run `docker compose up`, and all applications will start, exposing ports to
-your host however they're defined. Note that on the first run it will take a
-while to respond as the system is caching all known issues - including those on
-the defined live site.
+The first start can take ten minutes or more while NCA caches issue data from
+the live site (`NEWS_WEBROOT`). The example override keeps the cache in
+`DEV-VOLS/issue-cache`. *Use this* so it's a one-time cost!
 
-#### Edit + Compile + Test Loop
+`NEWS_WEBROOT` has to point at a real ONI site with NCA's JSON endpoints
+patched in (see [Services][services]), which is why dev uses Oregon's live
+site instead of the local ONI.
 
-Here's a nice shortcut one can use to speed up the process since, unlike PHP,
-this project requires compilation before it starts up:
+[services]: <{{% ref "/setup/services" %}}>
+
+### Seed data
+
+A new database has one user, "sysop", and nothing else. You *really* want to
+start the stack with some dummy data:
 
 ```bash
-alias dc='docker compose'
-make fast
-dc restart web proxy workers
-dc logs -f web proxy workers
+scripts/reset
+podman compose up -d
 ```
 
-The alias just makes it easier to work with docker in general, and can be put
-into a `.bash_aliases` file or similar.
+This gives you a bunch of seed data, which is critical for quickly starting on
+dev work: MARC org codes, users (one per NCA role), titles (from
+`test/sources/marc-xml`), and optionally issues (with the `--issues` flag).
 
-### 100% Docker
+Note that `scripts/reset` starts by **deleting all of the core data across the
+*entire stack***: NCA's database, both ONIs' databases and Solr indexes,
+SFTPGo's data, workflow dirs, ... probably more things I can't recall. Don't
+run `reset` except when that's what you actually want, a reset / fresh start.
 
-This is not recommended for development as you'll have to rebuild the docker
-images (or enter the containers to rebuild the binaries) every time code
-changes. Most of the time this approach will look a lot like the prior
-approach, but you won't be able to just run "make" locally, and you won't mount
-your binaries into the container.
+Also note that the issue cache is never deleted by `reset`. It's derived data,
+not "core", and has to be fetched from a live ONI so it can take a very long
+time to load. Hence, it sticks around across resets.
 
-Generally you'd go this route for production, where you want the docker image
-to be immutable and self-contained. But that's rarely what you want in
-development.
+### Daily Dev
 
-Once again, see [Not Compiling Locally](/contributing/not-compiling-locally)
-for details on doing dev this way.
+Standard podman compose stuff: `podman compose up -d`, `podman compose down`,
+`podman compose ps`, `podman compose restart web`, etc.
+
+**Always** make sure your volume dirs exist! Podman is *not great* about
+explaining startup failures, and 90% of the time it's because something like
+`DEV-VOLS/news` doesn't exist after doing a manual data purge.... *(As
+mentioned above, **use `scripts/reset` to prepare an NCA setup**! It's slow but
+it avoids problems like this)*
+
+One-off commands have a special service (`cli`) that's only available in the
+`tools` profile to keep things tidy. Use it like this:
+
+```bash
+podman compose --profile tools run --rm cli queue-batches
+podman compose --profile tools run --rm cli run-jobs requeue 1
+podman compose --profile tools run --rm cli bash
+```
+
+NCA binaries don't need `-c <settings file>`, as the container sets
+`NCA_CONFIG` for you.
+
+`run` doesn't build a missing image the way `up` does, so build the `cli`
+image before you first use it, and whenever the Dockerfile changes: `podman
+compose --profile tools build cli`.
+
+### Edit, compile, test
+
+Assuming you used the override more or less as-is, your code is mounted into
+the NCA containers, and those same containers compile whatever binary they need
+when they start. Edit, restart the stack (`podman compose restart
+[service...]`), test.
+
+The compile phase doesn't validate anything, so it's faster for quick dev
+loops, but less thorough. You can rely on the github actions to run tests, or
+just install Go on your host and run them manually. A simple `make` runs basic
+linting in addition to compiling, and `make test` runs all the unit tests.
+
+The `cli` container rebuilds the binary you run, so `podman compose --profile
+tools run --rm cli queue-batches` builds `src/cmd/queue-batches` every time
+it's run. Freshness guaranteed!
+
+The containers' compiled binaries (and Go's caches) live in volumes, so they
+never mix with anything you build on your host, which is generally good, but
+you do have to remember what you have in your local `bin` is not what the
+containers have.
+
+Note that if you don't want to install Go locally, you can validate / test via
+the `cli` container:
+
+```bash
+podman compose --profile tools run --rm cli make validate
+podman compose --profile tools run --rm cli make test
+```
+
+### Profiles
+
+Optional services are grouped into compose profiles, enabled by
+`COMPOSE_PROFILES` in `.env`:
+
+- `local-dev`: the staging and production ONI stacks and their agents
+- `sftpgo`: SFTPGo
+- `tools`: the `cli` service for one-off commands, which you enable with an
+  explicit `--profile tools`
+
+podman-compose before 1.6.0 ignores `COMPOSE_PROFILES`, which means you have to
+manually add `--profiles ...` to each command, which is super uncool. To work
+around this, use `scripts/compose`.
+
+### Volumes and files
+
+NCA's workflow tree (uploads, page review, batches, etc.) is the `news` volume.
+The example override binds it to `DEV-VOLS/news`, so you can look at and change
+files directly. The issue cache lives in `DEV-VOLS/issue-cache`. Finalized
+batches in `DEV-VOLS/batches`. You can bind them somewhere else, but git
+ignores `DEV-VOLS` and docs assume you stay with that. Scripts (reset,
+savepoint) check podman, though, so you won't break anything by moving volumes.
+
+### Save points
+
+`scripts/savepoint` creates or restores stack state:
+
+- `scripts/savepoint save <name>` creates `backup/<name>`
+- `scripts/savepoint restore <name>` restores from `backup/<name>`
+
+Backups include raw data for MariaDBs, Solr instances, and the workflow dirs.
+Basically everything in a volume (host-mounted or not) that defines your
+stack's state, *except* the issue cache. Again, this is derived from production
+data, and rebuilt regularly, so it should never matter if it's destroyed or
+even wrong in some way, as it will eventually auto-fix itself.
 
 ## Test Data
 
 You won't get far without setting up some test issues. NCA has a rudimentary
 setup for grabbing issues from a live server and turning them into testable
-data for local use.
+data for local use. `scripts/reset --issues` loads them into your dev stack.
 
-Note that the test scripts/recipes assume devs are using the "hybrid" approach
-to development.
+For repeatable testing, there's a separate test stack, run with
+`test/stack/compose` the same way `podman compose` runs the dev stack, and
+scripted test recipes that drive it. It's completely isolated and
+self-contained, so your `.env` and override won't affect testing, and testing
+never touches your dev stack's data.
 
 The processes are detailed in the `test` subdirectory of the NCA project and
-explained at a high level on the [Testing](/contributing/testing) page.
+explained at a high level on the [Testing][testing] page.
+
+[testing]: <{{% ref "testing" %}}>
 
 ## Coding
 
-All source code lives under `src/` and is broken up by "local" packages.
+Most source code lives under `src/` and is broken up by "local" packages.
 Everything which compiles into a standalone binary lives in `src/cmd/`.
 Comprehensive documentation exists only in the source code, but can be viewed
 with `go doc`; e.g.:
@@ -268,6 +235,14 @@ go doc ./src/issuefinder
 # Read the Finder type's documentation
 go doc ./src/issuefinder Finder
 ```
+
+Note that some packages are now under `internal/`, and the eventual goal is to
+make a more "idiomatic" repository where commands live directly under `cmd/`,
+and their shared (but private) packages all live under `internal/`. Packages
+that could be reused elsewhere would then have to live at the top level, too.
+We don't have any packages that currently make sense to share, fortunately, but
+if we do, it'll muddy up the repo a bit. Thanks for nothing, Go. (Remember Dave
+Cheney's `gb`? I sure do.)
 
 ### Validation
 
@@ -281,13 +256,11 @@ comprehensive end-to-end testing is explained in the
 
 ### General Development Notes
 
-- If you make a database schema change (e.g., a new migration), or other major
-  changes (e.g., changing your `compose.override.yml` file), you should
-  bring the whole stack down and back up
-- If things seem "weird", bring the whole stack down and back up
-- Only run `make fast` for quick test loops, as it skips static analysis
-  validations like code formatting and linting
-- Run `make clean` if you don't trust what you're seeing; it'll remove all
-  cached compiler output
-- Run `make distclean` if you want to delete all cached / downloaded
-  dependencies. This should rarely be necessary, if ever.
+- New migrations run automatically when web or workers start. After other
+  major changes (e.g., to `compose.override.yml` or `.env`), bring the whole
+  stack down and back up: `podman compose down && podman compose up -d`
+- If things seem "weird", bring the whole stack down and back up. Do a full
+  reset as a last resort (`scripts/reset`).
+- If you suspect a stale build, remove the `dev-bin` volume (with the stack
+  down) and the containers will rebuild everything. The `go-cache` volume
+  holds Go's build and module caches, and can be removed the same way.

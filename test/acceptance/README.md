@@ -12,11 +12,13 @@ order to connect to whatever local instances of NCA and ONI you have running.
 
 Once you have a CDP-enabled browser running (the compose setup or otherwise),
 you simply have to set up some environment variables and run `go test` to
-invoke the test suite. An example, if you are developing on NCA in "hybrid"
-mode, might look like this:
+invoke the test suite. An example, if you are running NCA's dev stack with
+`.env.example`'s ports, might look like this (`NCA_URL` is `PUBLIC_URL` plus
+`NCA_URL_PATH` from NCA's `.env`, and the ONI URLs match `ONI_PROD_URL` and
+`ONI_STAGING_URL` there):
 
 ```bash
-export NCA_URL=http://localhost:3333
+export NCA_URL=http://localhost:3333/nca
 export ONI_PROD_URL=http://localhost:8080
 export ONI_STAGING_URL=http://localhost:8082
 export HEADLESS_URL=http://localhost:3000

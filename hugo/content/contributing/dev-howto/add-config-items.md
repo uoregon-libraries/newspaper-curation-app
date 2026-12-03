@@ -25,15 +25,33 @@ settings:
   the raw setting and set the config field accordingly.
 - Open `settings-example` and add the setting with some documentation
   (bash-style comments) explaning what it does and how it should be used. When
-  you can, make sure the default "just works" with a standard docker setup.
+  you can, make sure the default "just works" in the container setup.
+
+If a setting could differ between *containerized* environments, expose it to
+the containers. Deciding what might differ can be tricky, but most settings can
+differ. The ones that can't are things that we bake into the compose stack:
+paths to binaries, hostnames, etc. Those need to be configurable on VMs, but
+within containers we can hard-code them since the stack is wrapping up the
+internal network and tooling.
+
+When a new setting needs to be exposed:
+
+- Add an `NCA_<SETTING>` entry to `x-nca-env` in `compose.yml`,
+  interpolated from a variable documented in `.env.example`
+- In most cases, make the setting required, e.g., `${X:?X must be set}`. We
+  only want defaults when the default is far and away the most common option,
+  or adds some safety to a production stack. e.g., `NCA_DEBUG` makes sense to
+  always be off so somebody has to make a choice to turn it on.
 
 Notes:
 
 - If you need more validation than what is provided, you can add that to the
   `Parse()` function. `MinimumIssuePages`, for instance, ensures it's always at
   least 1.
-- If you add a workflow path, you may need to alter [`test/copy-sources.go`][2]
-  in order to automatically create that path for testing.
+- If you add a workflow path, add it to `emptyWorkflowDirs` in
+  [`test/harness/sources.go`][2], so loading test issues empties it. Give its
+  setting the `path,create` type, like the other workflow paths, so NCA creates
+  the directory.
 
 [1]: <https://github.com/uoregon-libraries/newspaper-curation-app/blob/main/src/config/config.go>
-[2]: <https://github.com/uoregon-libraries/newspaper-curation-app/blob/main/test/copy-sources.go>
+[2]: <https://github.com/uoregon-libraries/newspaper-curation-app/blob/main/test/harness/sources.go>

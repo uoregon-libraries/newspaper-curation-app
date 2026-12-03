@@ -24,24 +24,25 @@ Contributors: feel free to add more unit tests to improve overall coverage!
 Manually testing NCA can be time-consuming, as you have to find, copy, and then
 load issues into NCA, enter metadata, etc. If you repeat this often enough, you
 may find the project's "test" directory helpful. It contains documentation and
-scripts which are meant to make real-world-like testing a lot easier.
+tools which are meant to make real-world-like testing a lot easier.
 
-To use the manual test scripts/recipes, you will need to use the recommended
-development approach (["Hybrid Developer"][1]) or the scripts' behavior will
-not be defined.
+A test-only stack can be run via `test/stack/compose`. This is basically the
+same as the [dev stack][1], but force-configured for a test environment: your
+dev environment / overrides aren't used, it has its own data volumes, etc.
 
-View the README.md file in the test directory for details.
+There are also a few test recipes to do end-to-end "automanual" test runs. View
+the README.md file in the test directory for details.
 
-[1]: <{{% ref "dev-guide#hybrid-developer" %}}>
+[1]: <{{% ref "dev-guide" %}}>
 
 ### Saving State
 
-At any time you can save and restore the application's state via the top-level
-`manage` script. This script has a variety of commands, but `./manage backup`
-and `./manage restore` will back up or restore **all files** in the fake mount
-as well as all data volumes for NCA, assuming your docker install puts data in
-`/var/lib/docker/volumes` and you don't change the project name from the
-default of "nca".
+At any time you can save and restore a stack's state with `scripts/savepoint
+save <name>` and `scripts/savepoint restore <name>`. A save point holds **all
+files** in the stack's workflow tree as well as its data volumes (databases,
+Solr indexes, etc.), using `podman volume export` and `import`. Dev save points
+go in `backup/`; the test stack's helpers (see the test README) keep its save
+points in `test/var/savepoints`.
 
 This can be very handy for verifying a process such as generating batches,
 where you may want to have the same initial state, but see what happens as you

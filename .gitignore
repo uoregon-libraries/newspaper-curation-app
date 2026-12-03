@@ -7,7 +7,9 @@
 /db/dbconf.yml
 /compose.override.yml
 /.env
+
+# Dev volumes bound to host directories (see compose.override.example.yml)
+/DEV-VOLS
+
 /test/*-report/
 /mysql-export/
-/workers.log
-/queue-batches.log

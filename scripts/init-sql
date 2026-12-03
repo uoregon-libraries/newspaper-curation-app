@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+#
+# Regenerates docker/init.sql, the migrated schema new databases start from
+# (see docker/Dockerfile-db), by migrating a fresh database and dumping it.
+#
+# It uses the test stack, so it wipes the test stack's NCA database, but never
+# your dev stack's. Rebuild your stacks' db images afterward to use the new
+# snapshot, e.g., "podman compose build db".
+
+NCA_COMPOSE=test/stack/compose
+NCA_PROJECT=nca-test
+source "$(dirname "$0")/lib/stack.sh"
+
+stack_down
+for vol in db locks; do
+  if podman volume exists "${project}_$vol"; then
+    podman volume rm "${project}_$vol" >/dev/null
+  fi
+done
+
+# Create every container, so "down" finds one for each service, but only
+# start the database
+"${compose[@]}" up --no-start
+"${compose[@]}" up -d db
+
+# "run" doesn't build a missing image the way "up" does
+if ! podman image exists "localhost/${project}_cli"; then
+  "${compose[@]}" --profile tools build cli
+fi
+"${compose[@]}" --profile tools run --rm --no-deps -T cli migrate
+
+# shellcheck disable=SC2016 # the variables are the db container's
+"${compose[@]}" exec -T db sh -c \
+  'MYSQL_PWD=$MARIADB_PASSWORD exec mariadb-dump -u"$MARIADB_USER" --databases "$MARIADB_DATABASE" --routines --triggers' \
+  >docker/init.sql
+stack_down
+
+echo "Wrote docker/init.sql. Rebuild your stacks' db images to use it, e.g., \"podman compose build db\"."

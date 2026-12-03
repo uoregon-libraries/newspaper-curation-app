@@ -1,21 +1,73 @@
 # Testing NCA
 
-For a "realistic" test, this directory has a pile of scripts in bash and Go
-that enable the creation and manipulation of fake data without having to do a
-whole lot of repetitive data entry.
+For a "realistic" test, NCA has a separate test stack and tooling that
+creates and manipulates fake data, without a whole lot of repetitive data
+entry.
 
-## Prerequisites
+## The Test Stack
 
-To make this work, you *must* be following the ["Hybrid Dev" approach to
-development][hybrid-dev]. If you don't, the scripts and recipes here will not
-work! This means you have docker running the database, the IIIF server, and the
-SFTP server, but your NCA-native apps are compiled locally and run directly.
+The test stack is a second copy of the dev stack (see the [Developer's
+Guide][dev-guide]) that's configured entirely by the repository: it ignores
+your `compose.override.yml` and variables exported in your shell, and the only
+thing it takes from your `.env` is `PUBLIC_HOST`, since that's about where
+your browser is (e.g., NCA runs on a VM), not how the stack behaves. So a test
+behaves the same for everybody, and running one never touches your dev stack's
+data. Both stacks can run at once.
 
-You will need some pieces of the local dev script. You can read it and try to
-do things manually, but the easiest approach is simply to source the script
-into bash: `source <NCA root>/scripts/localdev.sh`.
+`test/stack/compose` runs compose on it, the way `podman compose` runs the dev
+stack: `test/stack/compose up -d`, `test/stack/compose ps`, and so on. It
+works from anywhere in the checkout, but the docs assume you're in the NCA
+root.
 
-[hybrid-dev]: <https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/#hybrid-developer>
+The test stack:
+
+- is the compose project `nca-test`, so its containers, volumes, and images
+  are separate from the dev stack's
+- uses `compose.yml` with `test/stack/compose.yml` in place of your override
+- is configured by `.env.example`, with the settings in `test/stack/env`
+  (ports, paths, and anything the tests depend on) replacing some values.
+  `test/stack/compose` writes the result to `test/var/stack.env` each time it
+  runs.
+- keeps NCA's workflow tree in `test/fakemount`, and everything else it keeps
+  on the host (logs, issue cache, save points) in `test/var`
+- publishes NCA at <http://localhost:4333/nca>, production ONI at
+  <http://localhost:4080>, staging ONI at <http://localhost:4082>, and SFTPGo's
+  web admin at <http://localhost:4081> (with your `PUBLIC_HOST` in place of
+  "localhost", if you've set one). Debug mode is on, so you can act as any
+  user with a query parameter, e.g.,
+  <http://localhost:4333/nca?debuguser=sysop>.
+
+The first time NCA starts in the test stack, it builds its issue cache. That
+takes ten minutes or more, unless your dev stack has an issue cache, which the
+test stack copies to start its own.
+
+[dev-guide]: <https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/>
+
+### Helpers
+
+`test/lib.sh` has shell functions for working with the test stack. The
+recipes use them, and you can, too:
+
+```bash
+source test/lib.sh
+```
+
+- `cli <command...>`: run a command in a throwaway NCA container, e.g., `cli
+  queue-batches` or `cli bash`
+- `harness <command...>`: run a test harness command (see below)
+- `sql [mariadb args...]`: a MariaDB console on NCA's database, or e.g. `sql
+  -e "SELECT ..."`
+- `workonce`: stop the `workers` service, and run jobs in the foreground until
+  there are none left
+- `up_for_recipe`: start every service but `workers`, so jobs only run when
+  you run `workonce`
+- `reset_stack [-y] [--issues]`: `scripts/reset` on the test stack
+- `savepoint save|restore <name>`: `scripts/savepoint` on the test stack
+
+Each one prints the command it runs, so you can see exactly what it does. The
+rest of this document uses them. `reset_stack` and `savepoint` leave the stack
+stopped, so start it again afterward with `test/stack/compose up -d` (or
+`up_for_recipe`).
 
 ## Source Data
 
@@ -59,10 +111,9 @@ either `.xml` or `.mrk`.
 
 If you don't provide these, you won't be able to queue up batches in NCA
 without manually adding the titles. And if they aren't available on Chronicling
-America, batches will fail to load into ONI. 
+America, batches will fail to load into ONI.
 
-You can manually run the `load-marc.go` helper to load these, or use the
-local-dev `prep_for_testing` alias, detailed in "Ingest Sources" below.
+Resetting the stack (`reset_stack`, below) loads these.
 
 ### Want A Subset?
 
@@ -74,33 +125,44 @@ test runs significantly faster.
 
 ## Ingest Sources
 
-The easiest way to blow away the database and get the data started ingesting is
-by using `scripts/localdev.sh` in the root of the NCA project. It exposes a
-function, `prep_for_testing`, which does the following:
+`reset_stack --issues` gives you a fresh stack with the test issues loaded:
 
-- Deletes everything in the database
-- Removes all files from your fake newspaper "network mount"
-  (`<NCA root>/test/fakemount`, mounted by default in docker containers when
-  using the "Hybrid Developer" approach).
-- Creates test users via `create-test-users.go`: one user is created per
-  distinct NCA role.
-- Seeds the database with two MARC Organization codes (awardees) so that the
-  NCA test data repository (see above) will work out of the box.
-- Runs `copy-sources.go` to bring all source PDFs and TIFFs into `fakemount` in
-  the structure NCA requires.
-- Runs `load-marc.go` to get all titles (from `test/sources/marc-xml`) loaded
-  into NCA as well as both configured ONI instances.
-- Runs the NCA bulk issue queue app to take every born-digital issue and
-  prepare it for page renumbering.
-  - This is run once per LCCN because of how NCA's bulk issue queue app was
-    built. The results are fine, but it's slow and the output may be confusing.
-  - Scanned issues are pulled in by a background job already, since we always
-    assume in-house scans are already built to spec.
+- Deletes all the stack's data: the databases (NCA's, both ONIs', and
+  SFTPGo's) and the workflow tree (`test/fakemount`)
+- Seeds NCA's database with two MARC Organization codes (awardees), so the
+  NCA test data repository (see above) works out of the box, and one user per
+  distinct NCA role
+- Loads all titles (from `test/sources/marc-xml`) into NCA, as well as both
+  ONIs
+- Copies the source PDFs and TIFFs into the workflow tree in the structure NCA
+  requires
+- Queues every born-digital issue for page review, the way a curator would
+  (scanned issues don't need it: NCA picks them up on its own, since in-house
+  scans are assumed to be built to spec)
 
-## Run Workers
+NCA itself is left stopped: start it with `test/stack/compose up -d`.
 
-Run the NCA job runner, e.g., `workers` or `workonce` if you sourced in the
-local dev script.
+`reset_stack` without `--issues` does all of that except loading test issues.
+Both ask before deleting anything, unless you add `-y`.
+
+`scripts/reset --issues` does the same to your dev stack, if you want test
+issues to play with there.
+
+## Test Steps
+
+Each step that would otherwise mean a human clicking through NCA has a test
+harness command (in `test/harness`). The harness runs in a throwaway NCA
+container, so it works on the stack's database and workflow tree directly.
+`harness --help` lists its commands.
+
+On the dev stack, run the harness with `podman compose --profile tools run
+--rm cli go run ./test/harness <command>`.
+
+### Run Workers
+
+The `workers` service runs jobs as soon as the stack is up. To watch them run
+in the foreground instead, use `workonce`: it stops the service and runs jobs
+until there are none left.
 
 Depending on how many sources you defined, and what type, this could take no
 time or it could take a very long time. Scanned images are processed the moment
@@ -108,57 +170,63 @@ NCA sees them, which means derivatives have to be generated. SFTPed issues,
 however, are simply pre-processed briefly (pages are split and converted to
 PDF/a) and then moved to the page review directory.
 
-When all jobs are complete (you may have to look in the `jobs` table manually
-for this, e.g., `select * from jobs where status not in ('success',
-'on_hold');`), you should see all *valid* issues moved either to the NCA
-workflow location (scanned issues) or the page review location (sftp issues).
+When all jobs are complete, you should see all *valid* issues moved either to
+the NCA workflow location (scanned issues) or the page review location (sftp
+issues). To check on jobs by hand: `sql -e "select * from jobs where status
+not in ('success', 'on_hold')"`.
 
-## Page Review
+### Page Review
 
-To simulate a page review pass, the script `rename-page-review.sh` will get the
-issues in page review ready for ingest into NCA. It renames to the NCA file
-naming spec (0001.pdf, 0002.pdf, etc.) and then generates a manifest file for
-each issue (so that you don't have to wait for NCA's server to do that).
+`harness rename-page-review` fakes a page review pass: it renames each issue's
+PDFs to NCA's naming spec (0001.pdf, 0002.pdf, etc.) and writes a manifest for
+it (so you don't have to wait for NCA's server to do that).
 
-To tell NCA these issues were processed a while ago, run `make-older.sh`. This
-hacks all manifests to say the issue was last changed four days ago, which will
-allow you to queue these issues for processing.
+To tell NCA these issues were processed a while ago, run `harness make-older`.
+It rewrites every issue manifest to say the issue was last changed four days
+ago (or however many days you give it with `--days`), which allows you to
+queue these issues for processing.
 
-Note that you may want to manually (re)start the job runner. It checks the
-filesystem fairly infrequently, so if it's already running, it could take
-several minutes for the issues to make their way into NCA.
+The job runner checks the filesystem fairly infrequently, so if it's already
+running, it could take several minutes for the issues to make their way into
+NCA. `workonce` starts a fresh one.
 
-## Curation and Review
+### Curation and Review
 
 If you're looking to test things that come after metadata entry and/or metadata
-review, the `run-workflow.go` script can automate one or both pieces.
+review, two harness commands stand in for curators and reviewers:
 
-To enter metadata:
+- `harness curate` enters dummy metadata for every issue awaiting metadata
+  entry, and queues it for review
+- `harness review` approves every issue awaiting metadata review, and queues
+  the job which finalizes the metadata (generating METS XML)
 
-```bash
-go run run-workflow.go -c ../settings --operation curate
-```
+Once those jobs run, issues will be ready for batching via the standard
+`queue-batches` command (`cli queue-batches`).
 
-To review metadata, the command is the same, but the operation is
-"review":
+### Reports
 
-```bash
-go run run-workflow.go -c ../settings --operation review
-```
+`harness report --name <name>` writes `test/<name>-report`: a list of every
+file in the workflow tree, XML files and job logs scrubbed of dates and IDs,
+TIFF checksums, and dumps of key database tables. Batch names are replaced
+with names based on what the batches contain, since jobs can run in a
+different order from one run to the next. Two runs' reports should be the
+same unless something really changed, so you can diff them (see the recipes'
+README).
 
-This script iterates over all issues that are in need of the given operation
-and then runs said operation: if you ask for curation, all issues awaiting
-metadata entry will have dummy data entered, while asking for review simply
-approves all issues awaiting metadata review.
+### Save Points
 
-For review, it also queues the job which finalizes the metadata (generating
-METS XML). Once those jobs run, issues will be ready for batching via the
-standard `queue-batches` command.
+`savepoint save <name>` saves the stack's state, its workflow tree and data
+volumes (databases, Solr indexes, etc.), to `test/var/savepoints/<name>`, and
+`savepoint restore <name>` puts it back. This is handy for repeating a test
+from the same starting point. Go's caches and NCA's issue cache aren't saved,
+since they aren't application state. Both leave the stack stopped.
 
 ## Recipes
 
-If you're looking for some test recipes, we're slowly building some up in the
-[recipes subdirectory](./recipes), including runnable scripts which automate
-most of the time-consuming testing tasks for specific test cases. These will
-never likely work exactly as written for other situations, but they should be a
-useful guide to help construct your own tests.
+The [recipes subdirectory](./recipes) has test recipes. Some are scripts
+(e.g., `test/recipes/general.sh <name>`) that run a test from scratch, make a
+save point after each stage, pause when they need you to check (or break)
+something by hand, and finish with a report. Others are step-by-step
+instructions to follow by hand. Either way, they probably won't work exactly
+as written for other situations, but they should be a useful guide to help
+construct your own tests.

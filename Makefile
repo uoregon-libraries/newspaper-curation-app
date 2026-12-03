@@ -1,6 +1,6 @@
 SOURCES := $(shell find ./src ./internal -name "*.go")
 SOURCEDIRS := $(shell find ./src ./internal -type d)
-BUILD := $(shell git describe --tags)
+BUILD := $(shell git describe --tags 2>/dev/null)
 
 .PHONY: all
 all: deps validate build
@@ -17,7 +17,7 @@ deps:
 
 .PHONY: audit
 audit:
-	go tool govulncheck ./src/... ./internal/...
+	go tool govulncheck ./src/... ./internal/... ./test/harness/...
 
 .PHONY: fast
 fast: deps build
@@ -35,11 +35,11 @@ bin/%: src/cmd/% $(SOURCES) $(SOURCEDIRS)
 
 .PHONY: lint
 lint:
-	go tool revive --config=./revive.toml --formatter=unix src/...
+	go tool revive --config=./revive.toml --formatter=unix src/... test/harness/...
 
 .PHONY: format
 format:
-	find src/ internal/ -name "*.go" | xargs go tool goimports -l -w
+	find src/ internal/ test/harness/ -name "*.go" | xargs go tool goimports -l -w
 
 .PHONY: test
 test:
