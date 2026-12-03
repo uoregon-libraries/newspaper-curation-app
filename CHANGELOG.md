@@ -100,6 +100,9 @@ All:
 - Added a rootless podman systemd user unit for the stack
   (`docker/nca@.service`) and a "Containers" page in the setup docs to help
   prepare for production-in-podman setups.
+- `CADDY_ROOT_REDIRECT` makes the proxy redirect the stack's bare root (`/`)
+  to the given path. `.env.example` sets it to `NCA_URL_PATH`, so in dev,
+  <http://localhost:3333> takes you to NCA.
 
 ### Removed
 

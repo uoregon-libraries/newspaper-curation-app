@@ -71,7 +71,8 @@ starts.
 
 Once it's up, with `.env.example`'s ports:
 
-- NCA: <http://localhost:3333/nca>. Dev runs in debug mode
+- NCA: <http://localhost:3333/nca> (<http://localhost:3333> redirects
+  there). Dev runs in debug mode
   (`NCA_DEBUG=true`), so you pick who you are with a query parameter: e.g.,
   <http://localhost:3333/nca?debuguser=sysop>.
 - ONI production: <http://localhost:8080>, and staging:

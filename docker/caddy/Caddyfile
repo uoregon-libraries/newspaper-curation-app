@@ -20,6 +20,14 @@
 :80 {
 	log
 
+	# When CADDY_ROOT_REDIRECT is set (dev sets it to NCA's path), a request
+	# for the bare root is redirected there. Blank means no redirect.
+	@root {
+		path /
+		expression `{env.CADDY_ROOT_REDIRECT} != ""`
+	}
+	redir @root {env.CADDY_ROOT_REDIRECT}
+
 	# RAIS: page images for metadata entry and review
 	handle /images/iiif/* {
 		reverse_proxy iiif:12415

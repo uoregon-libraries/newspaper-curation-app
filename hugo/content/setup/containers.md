@@ -86,6 +86,10 @@ ProxyPass        /images/iiif http://127.0.0.1:8080/images/iiif
 ProxyPassReverse /images/iiif http://127.0.0.1:8080/images/iiif
 ```
 
+`CADDY_ROOT_REDIRECT` makes the stack's proxy redirect a request for the bare
+root (`/`) to the given path. `.env.example` sets it to `NCA_URL_PATH` so dev
+can just visit the host. Leave it blank for no redirect.
+
 NCA itself reads its usual settings file: the image contains
 `settings-example` verbatim, and `compose.yml` overrides values with `NCA_*`
 environment variables (NCA's normal environment override mechanism). Every
