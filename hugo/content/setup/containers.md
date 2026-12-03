@@ -286,6 +286,7 @@ scripts/compose build
 systemctl --user restart "nca@$(systemd-escape --path "$PWD").service"
 ```
 
-Database migrations run automatically on startup. Set `NCA_VERSION` in `.env`
-(e.g., to the release tag) if you want the version shown in NCA to be
-meaningful; the image build can't read it from git.
+Database migrations run automatically on startup. The image build gets NCA's
+version from `git describe --tags`, so build from a git clone that has the
+release tags. A source tarball or a linked worktree (where `.git` is a file)
+can't build the image.
