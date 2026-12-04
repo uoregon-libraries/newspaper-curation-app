@@ -26,9 +26,9 @@
   </url><url>
     <loc>https://uoregon-libraries.github.io/newspaper-curation-app/specs/</loc>
   </url><url>
-    <loc>https://uoregon-libraries.github.io/newspaper-curation-app/contributing/not-compiling-locally/</loc>
-  </url><url>
     <loc>https://uoregon-libraries.github.io/newspaper-curation-app/specs/upload-specs/</loc>
+  </url><url>
+    <loc>https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/</loc>
   </url><url>
     <loc>https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-howto/add-privileges/</loc>
   </url><url>
@@ -51,8 +51,6 @@
     <loc>https://uoregon-libraries.github.io/newspaper-curation-app/setup/sftpgo-integration/</loc>
   </url><url>
     <loc>https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-howto/</loc>
-  </url><url>
-    <loc>https://uoregon-libraries.github.io/newspaper-curation-app/workflow/fixing-live-batches/</loc>
   </url><url>
     <loc>https://uoregon-libraries.github.io/newspaper-curation-app/workflow/undo-batch-golive/</loc>
   </url><url>

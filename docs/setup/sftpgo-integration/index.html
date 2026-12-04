@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>SFTPGo Integration - Newspaper Curation App</title>
 <meta name="description" content="Setting up NCA for SFTPGo integration">
-<meta name="generator" content="Hugo 0.147.5">
+<meta name="generator" content="Hugo 0.171.0">
 <link rel="canonical" href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/sftpgo-integration/">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/theme.css">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/chroma.css">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/treeview-navigation.css">
 <script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/headerlink.js"></script>
 <script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/treeview-navigation.js"></script><meta property="og:url" content="https://uoregon-libraries.github.io/newspaper-curation-app/setup/sftpgo-integration/">
-  <meta property="og:site_name" content="Newspaper Curation App">
-  <meta property="og:title" content="SFTPGo Integration">
-  <meta property="og:description" content="Setting up NCA for SFTPGo integration">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="setup">
+	<meta property="og:site_name" content="Newspaper Curation App">
+	<meta property="og:title" content="SFTPGo Integration">
+	<meta property="og:description" content="Setting up NCA for SFTPGo integration">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="setup">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="SFTPGo Integration">
-  <meta name="twitter:description" content="Setting up NCA for SFTPGo integration">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="SFTPGo Integration">
+	<meta name="twitter:description" content="Setting up NCA for SFTPGo integration">
 
-  <meta itemprop="name" content="SFTPGo Integration">
-  <meta itemprop="description" content="Setting up NCA for SFTPGo integration">
-  <meta itemprop="wordCount" content="1095"></head>
+	<meta itemprop="name" content="SFTPGo Integration">
+	<meta itemprop="description" content="Setting up NCA for SFTPGo integration">
+	<meta itemprop="wordCount" content="1094"></head>
 <body>
   <div class="container"><div class="skip"><a href="#maincontent">Skip to main content</a></div>
 <header>
@@ -74,6 +74,14 @@
         href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/installation/"
         >
         <span class="label">Installation
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/"
+        >
+        <span class="label">Containers
         </span>
       </a></li>
   <li role="none">
@@ -186,14 +194,6 @@
   <li role="none">
       <a
         role="treeitem"
-        href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/fixing-live-batches/"
-        >
-        <span class="label">Replacing Live Issues
-        </span>
-      </a></li>
-  <li role="none">
-      <a
-        role="treeitem"
         href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/undo-batch-golive/"
         >
         <span class="label">&#34;Un-push&#34; Batch From Production
@@ -218,14 +218,6 @@
         href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/"
         >
         <span class="label">Developer&#39;s Guide
-        </span>
-      </a></li>
-  <li role="none">
-      <a
-        role="treeitem"
-        href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/not-compiling-locally/"
-        >
-        <span class="label">Not Compiling Locally
         </span>
       </a></li>
   <li role="none">
@@ -326,11 +318,11 @@ settings.</p>
 <p>Don&rsquo;t try to skimp on the proxy settings. If you are using nginx and you don&rsquo;t
 use <strong>all four</strong> proxy settings we put in our <code>sftpgo.env</code> file, you&rsquo;ll drown
 in weird form token errors when you try to log in.</p>
-<p>If you&rsquo;re using docker, an admin user (login: <code>admin</code>, password: <code>password</code>) is
-created for you automatically, but is extremely insecure: you must change the
-default admin user&rsquo;s password at a minimum, or better yet use a docker override
-to set up an admin that has a unique name <em>and</em> a good password.</p>
-<p>If you aren&rsquo;t using docker, you will need an admin user. The first time you
+<p>If you&rsquo;re using the dev container stack, an admin user (login: <code>admin</code>,
+password: <code>password</code>) is created for you automatically, as in an API key for
+NCA. This is fine for dev, but <strong>extremely insecure</strong> and should never be used
+in production!</p>
+<p>For production setups, you will need an admin user. The first time you
 connect to the SFTPGo web UI, you will be required to create an admin account,
 though you can also use the <code>create_default_admin</code> SFTPGo setting to
 automatically create one when sftpgo first runs. See the &ldquo;Configuration file&rdquo;
@@ -351,13 +343,14 @@ hundreds of gigs (or even terabytes) of data, taking your server down and
 preventing all other publishers from uploading anything.</p>
 <h3 id="sftpgo-api-key">SFTPGo API Key</h3>
 <p>NCA connects to SFTPGo via an API key for a user with admin privileges. If you
-are using Docker with defaults for development, this API key is created and
-assigned in your NCA <code>settings</code> file automatically. For any non-docker use, one
-will have to use the Bash scripts in the <code>sftpgo/</code> directory. You will need to
+are using the container setup&rsquo;s dev configuration, this API key is created and
+set up automatically. Otherwise, create a key in SFTPGo&rsquo;s web UI (or with the
+script below) and put it in <code>.env</code> as <code>SFTPGO_ADMIN_API_KEY</code>. For bare metal
+installs, use the Bash scripts in the <code>sftpgo/</code> directory. You will need to
 provide the environment variable <code>SETTINGS_PATH</code> with a value corresponding to
 the path to your NCA <code>settings</code> file to these Bash scripts. An example
 invocation of the key-fetcher might look like this:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>SETTINGS_PATH<span style="color:#f92672">=</span>/path/to/settings sftpgo/get_admin_api_key.sh
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>SETTINGS_PATH<span style="color:#f92672">=</span>/path/to/settings sftpgo/get_admin_api_key.sh
 </span></span></code></pre></div><p>That is the only script that <em>must</em> be run. It will prompt for admin user
 credentials, use them to request an API key for that user, store the key in the
 NCA <code>settings</code> file automatically, and then call the accompanying script

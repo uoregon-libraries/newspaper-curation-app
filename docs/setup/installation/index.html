@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Installation - Newspaper Curation App</title>
 <meta name="description" content="How to build and compile NCA">
-<meta name="generator" content="Hugo 0.147.5">
+<meta name="generator" content="Hugo 0.171.0">
 <link rel="canonical" href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/installation/">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/theme.css">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/chroma.css">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/treeview-navigation.css">
 <script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/headerlink.js"></script>
 <script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/treeview-navigation.js"></script><meta property="og:url" content="https://uoregon-libraries.github.io/newspaper-curation-app/setup/installation/">
-  <meta property="og:site_name" content="Newspaper Curation App">
-  <meta property="og:title" content="Installation">
-  <meta property="og:description" content="How to build and compile NCA">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="setup">
+	<meta property="og:site_name" content="Newspaper Curation App">
+	<meta property="og:title" content="Installation">
+	<meta property="og:description" content="How to build and compile NCA">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="setup">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Installation">
-  <meta name="twitter:description" content="How to build and compile NCA">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Installation">
+	<meta name="twitter:description" content="How to build and compile NCA">
 
-  <meta itemprop="name" content="Installation">
-  <meta itemprop="description" content="How to build and compile NCA">
-  <meta itemprop="wordCount" content="728"></head>
+	<meta itemprop="name" content="Installation">
+	<meta itemprop="description" content="How to build and compile NCA">
+	<meta itemprop="wordCount" content="680"></head>
 <body>
   <div class="container"><div class="skip"><a href="#maincontent">Skip to main content</a></div>
 <header>
@@ -75,6 +75,14 @@
         aria-current="page"
         >
         <span class="label">Installation
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/"
+        >
+        <span class="label">Containers
         </span>
       </a></li>
   <li role="none">
@@ -186,14 +194,6 @@
   <li role="none">
       <a
         role="treeitem"
-        href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/fixing-live-batches/"
-        >
-        <span class="label">Replacing Live Issues
-        </span>
-      </a></li>
-  <li role="none">
-      <a
-        role="treeitem"
         href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/undo-batch-golive/"
         >
         <span class="label">&#34;Un-push&#34; Batch From Production
@@ -218,14 +218,6 @@
         href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/"
         >
         <span class="label">Developer&#39;s Guide
-        </span>
-      </a></li>
-  <li role="none">
-      <a
-        role="treeitem"
-        href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/not-compiling-locally/"
-        >
-        <span class="label">Not Compiling Locally
         </span>
       </a></li>
   <li role="none">
@@ -290,6 +282,19 @@
 <main id="maincontent"><h1>Installation</h1><h2 id="development">Development</h2>
 <p>If you&rsquo;re developing on NCA, installation will differ from standing up a
 production server. Please see our <a href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/">Development Guide</a>.</p>
+<h2 id="compose">Compose</h2>
+<p><strong>Please note</strong>: NCA has a container setup (podman compose) that runs the
+whole suite, including a pair of demo ONI stacks for NCA to load batches into.
+It&rsquo;s how we develop NCA, and it&rsquo;s built to run production as well, though we
+haven&rsquo;t moved our own production systems to it yet. See
+<a href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/">Containers</a> for details, and the <a href="https://github.com/uoregon-libraries/newspaper-curation-app/blob/main/compose.yml">compose.yml</a> and
+<a href="https://github.com/uoregon-libraries/newspaper-curation-app/tree/main/docker">docker directory</a> on GitHub.</p>
+<p>The rest of this page covers a manual (bare metal) installation. Even if you
+go that route, the container setup is helpful for understanding the full stack
+and its configuration.</p>
+<p><em>The manual install may not be directly supported for too much longer, as it&rsquo;s
+getting complicated and brittle, and different versions of the many
+dependencies can cause weird discrepancies in two otherwise equivalent stacks.</em></p>
 <h2 id="preliminary-setup">Preliminary Setup</h2>
 <p>Manual installation has several prerequisites:</p>
 <ul>
@@ -302,7 +307,7 @@ production server. Please see our <a href="https://uoregon-libraries.github.io/n
 <a href="https://github.com/uoregon-libraries/rais-image-server">RAIS</a>)</li>
 <li>Apache/nginx for authentication as well as proxying to NCA and the IIIF server</li>
 <li>Two running <a href="https://github.com/open-oni/open-oni">Open ONI</a> applications: staging and production.</li>
-<li>An <a href="https://github.com/open-oni/oni-agent">ONI Agent</a> (at least v1.7.0) must be set up for each ONI instance
+<li>An <a href="https://github.com/open-oni/oni-agent">ONI Agent</a> (at least v1.8.0) must be set up for each ONI instance
 in order to automate some of the functionality from NCA to ONI. The NCA
 server needs to be able to connect to the ONI Agent, but the agent&rsquo;s ports
 should not be open to any other traffic.
@@ -314,20 +319,6 @@ README should be sufficient to get this working.</li>
 </ul>
 </li>
 </ul>
-<p><strong>Please note</strong>: The easiest way to get a quick demo / test setup of NCA is via
-our Docker configuration / setup, and using the dummy ONI Agent set up in
-docker compose builds:</p>
-<ul>
-<li><a href="https://github.com/uoregon-libraries/newspaper-curation-app/blob/main/compose.yml">compose.yml</a></li>
-<li><a href="https://github.com/uoregon-libraries/newspaper-curation-app/tree/main/docker">Docker</a></li>
-</ul>
-<p>This is great to try things out, or for a quick one-off use of NCA. We don&rsquo;t
-recommend using it as is for production, however.</p>
-<p>We strongly recommend either crafting your own containerized setup with a mind
-to production reliability (which we haven&rsquo;t done) or just running NCA on bare
-metal - once the prerequisites above are installed, the rest of NCA is very
-easy to get running. If you go this route, you&rsquo;ll still find the docker setup
-helpful just in terms of understanding the full stack and configuration.</p>
 <h2 id="compile">Compile</h2>
 <p>Compilation requires:</p>
 <ul>
@@ -351,9 +342,6 @@ validations and only builds the binary you request, and generally takes less
 than a second.</p>
 <p>Once you&rsquo;ve compiled, the two key binaries are going to be <code>bin/server</code> for the
 HTTP listener, and <code>bin/run-jobs</code>, the job queue processor.</p>
-<p>Note that even if you do use Docker, for development you&rsquo;ll probably want to
-run all NCA&rsquo;s binaries locally and just have them communicate with the
-dockerized services. Again, see our <a href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/">Development Guide</a> for details.</p>
 <h3 id="security-updates">Security Updates</h3>
 <p>Every now and then a security issue arises in the Go standard library. It&rsquo;s
 rare that something critical shows up, but it isn&rsquo;t a bad idea to regularly
@@ -367,16 +355,15 @@ binary compiled in a standard <code>make</code> run. This binary is a wrapper ar
 functionality, but you will generally only need to use the &ldquo;up&rdquo; command.
 Advanced users / devs may want to read more about <a href="https://github.com/pressly/goose">goose</a> to learn how
 it works and what other commands may be used.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>make
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>make
 </span></span><span style="display:flex;"><span>./bin/migrate-database -c ./settings up
-</span></span></code></pre></div><p>If you use docker, the entrypoint script should migrate automatically whenever
-the container starts up. If you&rsquo;re doing development and break the automatic
-migration, just run <code>migrate-database</code> inside the web container.</p>
+</span></span></code></pre></div><p>In the container setup, the web and workers services migrate the database
+automatically whenever they start.</p>
 <nav class="pagination" aria-label="Pagination">
 
   <a class="nav nav-prev" href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/server-setup/">← Prev - Server Setup</a>
 
-  <a class="nav nav-next" href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/user-setup/">Next - Users →</a></nav>
+  <a class="nav nav-next" href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/">Next - Containers →</a></nav>
 <footer><p class="powered">Powered by <a href="https://gohugo.io">Hugo</a>.
 </footer>
       </main>

@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Services and Apps - Newspaper Curation App</title>
 <meta name="description" content="The services in the NCA suite">
-<meta name="generator" content="Hugo 0.147.5">
+<meta name="generator" content="Hugo 0.171.0">
 <link rel="canonical" href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/services/">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/theme.css">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/chroma.css">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/treeview-navigation.css">
 <script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/headerlink.js"></script>
 <script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/treeview-navigation.js"></script><meta property="og:url" content="https://uoregon-libraries.github.io/newspaper-curation-app/setup/services/">
-  <meta property="og:site_name" content="Newspaper Curation App">
-  <meta property="og:title" content="Services and Apps">
-  <meta property="og:description" content="The services in the NCA suite">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="setup">
+	<meta property="og:site_name" content="Newspaper Curation App">
+	<meta property="og:title" content="Services and Apps">
+	<meta property="og:description" content="The services in the NCA suite">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="setup">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Services and Apps">
-  <meta name="twitter:description" content="The services in the NCA suite">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Services and Apps">
+	<meta name="twitter:description" content="The services in the NCA suite">
 
-  <meta itemprop="name" content="Services and Apps">
-  <meta itemprop="description" content="The services in the NCA suite">
-  <meta itemprop="wordCount" content="1289"></head>
+	<meta itemprop="name" content="Services and Apps">
+	<meta itemprop="description" content="The services in the NCA suite">
+	<meta itemprop="wordCount" content="1251"></head>
 <body>
   <div class="container"><div class="skip"><a href="#maincontent">Skip to main content</a></div>
 <header>
@@ -75,6 +75,14 @@
         href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/installation/"
         >
         <span class="label">Installation
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/"
+        >
+        <span class="label">Containers
         </span>
       </a></li>
   <li role="none">
@@ -186,14 +194,6 @@
   <li role="none">
       <a
         role="treeitem"
-        href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/fixing-live-batches/"
-        >
-        <span class="label">Replacing Live Issues
-        </span>
-      </a></li>
-  <li role="none">
-      <a
-        role="treeitem"
         href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/undo-batch-golive/"
         >
         <span class="label">&#34;Un-push&#34; Batch From Production
@@ -218,14 +218,6 @@
         href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/"
         >
         <span class="label">Developer&#39;s Guide
-        </span>
-      </a></li>
-  <li role="none">
-      <a
-        role="treeitem"
-        href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/not-compiling-locally/"
-        >
-        <span class="label">Not Compiling Locally
         </span>
       </a></li>
   <li role="none">
@@ -295,17 +287,13 @@ of tools, not a single application that does it all.</p>
 all times, several binaries you&rsquo;ll need to use occasionally for regular tasks,
 and of course the various external services (such as a IIIF server, SFTP
 server, MySQL / MariaDB, Apache / nginx, Open ONI and the ONI Agent, etc.).</p>
-<p>The docker setup is easy to get running, and extremely useful for learning how
-the stack is set up, but it&rsquo;s not something we recommend for production use. It
-bundles in two ONI servers and their dependencies (database, solr, and ONI
-Agent for both staging and production), there&rsquo;s no monitoring, and the setup
-has never been tested in a high-traffic environment.</p>
-<p><em>Only go the container route if you have the devops chops to build a real,
-production-ready setup.</em></p>
+<p>NCA&rsquo;s container setup (see <a href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/">Containers</a>) runs all these things
+(including the ONI stacks for local dev), and is on the way to being the
+production setup as well (but we&rsquo;re not there yet).</p>
 <p>A bare-metal, manual installation is fairly easy to set up as well. Manual
 installations are described in the <a href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/installation/">installation</a> documentation,
-and can be reverse-engineered by reading the various docker files, especially
-if you&rsquo;re on a Redhat / CentOS / RockyLinux setup.</p>
+but as we phase that support out, the best way to learn how all the services
+work will be to look at the container setup and reverse-engineer it.</p>
 <p><strong>Note</strong>: the repository contains working examples for systemd services and
 rsyslog configuration: see the <a href="https://github.com/uoregon-libraries/newspaper-curation-app/tree/main/deploy">&ldquo;deploy&rdquo; directory on github</a> to
 better understand how you might manage a production installation.</p>
@@ -314,7 +302,7 @@ better understand how you might manage a production installation.</p>
 note that, at the moment, this requires Apache sitting in front of the server
 for authentication.</p>
 <p>Running this is fairly simple once settings are configured:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>/usr/local/nca/server -c /usr/local/nca/settings
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>/usr/local/nca/server -c /usr/local/nca/settings
 </span></span></code></pre></div><h3 id="gotcha">Gotcha</h3>
 <p><strong>NOTE</strong>: <code>server</code> builds a cache of issues and regularly rescans the
 filesystem and the live site to keep its cache nearly real-time for almost
@@ -336,14 +324,14 @@ install, you&rsquo;ll need to do something similar.</p>
 <p>Queued jobs (such as SFTP issues manually reviewed and queued) will not be
 processed until the job runner is executed.</p>
 <p>The best way to run jobs is via the &ldquo;watchall&rdquo; subcommand:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./bin/run-jobs -c ./settings watchall
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./bin/run-jobs -c ./settings watchall
 </span></span></code></pre></div><p>This starts the job runner, which will watch all queues and run jobs as they
 come in. When invoked this way, the job runner will simply run forever to
 ensure jobs are processed whenever there&rsquo;s work to be done.</p>
 <p>If you only want to drain all pending jobs and then quit, you can add
 <code>--exit-when-done</code> to the command.</p>
 <p>Finally, there&rsquo;s a subcommand to run a single job and then exit:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./bin/run-jobs -c ./settings run-one
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./bin/run-jobs -c ./settings run-one
 </span></span></code></pre></div><p>This is primarily a development tool for debugging long pipelines where a
 single job seems to be breaking app state, but it can be used to also very
 closely monitor exactly which jobs are running in what order, if such a need
@@ -353,7 +341,7 @@ should arise.</p>
 the <code>queue-batches</code> tool for manually generating every available batch at once.
 This can of course be set up to run on cron if so desired.</p>
 <p>Execution is simple:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./bin/queue-batches -c ./settings
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./bin/queue-batches -c ./settings
 </span></span></code></pre></div><p>The job runner will do the rest of the work, eventually putting batches into
 your configured <code>BATCH_OUTPUT_PATH</code>, syncing to the <code>BATCH_PRODUCTION_PATH</code>,
 and calling out to the ONI Agent to ingest the batch onto staging.</p>
@@ -370,7 +358,7 @@ tool: it sends real commands to a running agent so you can do batch loading,
 for instance, without dealing with the normal flow of sshing into your ONI
 service, activating your Python virtual environments, etc.</p>
 <p>A simple use for just checking a job might look like this:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./bin/agent-test -c ./settings -e staging job-logs <span style="color:#ae81ff">1</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./bin/agent-test -c ./settings -e staging job-logs <span style="color:#ae81ff">1</span>
 </span></span></code></pre></div><p>As this is primarily a testing/debugging tool, it&rsquo;s not going to be
 well-documented here, but the source code is very simple, and if you just give
 it an invalid command it will tell you what commands <em>are</em> valid. e.g., instead
@@ -383,7 +371,7 @@ scanned), otherwise you may find a lot of errors that require manual
 intervention of issues in the workflow, which is always more costly than
 catching problems prior to queueing.</p>
 <p>Sample usage:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./bin/bulk-issue-queue -c ./settings --type scan --key sn12345678
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./bin/bulk-issue-queue -c ./settings --type scan --key sn12345678
 </span></span></code></pre></div><p>Run without arguments for a more full description of options.</p>
 <h2 id="live-file-cleanup">Live File Cleanup</h2>
 <p><code>delete-live-done-issues</code> is a tool which removes all files NCA tracks after

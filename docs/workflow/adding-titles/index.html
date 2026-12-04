@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Adding Titles - Newspaper Curation App</title>
 <meta name="description" content="Back-end details for adding a new title">
-<meta name="generator" content="Hugo 0.147.5">
+<meta name="generator" content="Hugo 0.171.0">
 <link rel="canonical" href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/adding-titles/">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/theme.css">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/chroma.css">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/treeview-navigation.css">
 <script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/headerlink.js"></script>
 <script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/treeview-navigation.js"></script><meta property="og:url" content="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/adding-titles/">
-  <meta property="og:site_name" content="Newspaper Curation App">
-  <meta property="og:title" content="Adding Titles">
-  <meta property="og:description" content="Back-end details for adding a new title">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="workflow">
+	<meta property="og:site_name" content="Newspaper Curation App">
+	<meta property="og:title" content="Adding Titles">
+	<meta property="og:description" content="Back-end details for adding a new title">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="workflow">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Adding Titles">
-  <meta name="twitter:description" content="Back-end details for adding a new title">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Adding Titles">
+	<meta name="twitter:description" content="Back-end details for adding a new title">
 
-  <meta itemprop="name" content="Adding Titles">
-  <meta itemprop="description" content="Back-end details for adding a new title">
-  <meta itemprop="wordCount" content="184"></head>
+	<meta itemprop="name" content="Adding Titles">
+	<meta itemprop="description" content="Back-end details for adding a new title">
+	<meta itemprop="wordCount" content="376"></head>
 <body>
   <div class="container"><div class="skip"><a href="#maincontent">Skip to main content</a></div>
 <header>
@@ -74,6 +74,14 @@
         href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/installation/"
         >
         <span class="label">Installation
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/"
+        >
+        <span class="label">Containers
         </span>
       </a></li>
   <li role="none">
@@ -186,14 +194,6 @@
   <li role="none">
       <a
         role="treeitem"
-        href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/fixing-live-batches/"
-        >
-        <span class="label">Replacing Live Issues
-        </span>
-      </a></li>
-  <li role="none">
-      <a
-        role="treeitem"
         href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/undo-batch-golive/"
         >
         <span class="label">&#34;Un-push&#34; Batch From Production
@@ -218,14 +218,6 @@
         href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/"
         >
         <span class="label">Developer&#39;s Guide
-        </span>
-      </a></li>
-  <li role="none">
-      <a
-        role="treeitem"
-        href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/not-compiling-locally/"
-        >
-        <span class="label">Not Compiling Locally
         </span>
       </a></li>
   <li role="none">
@@ -289,15 +281,34 @@
 
 <main id="maincontent"><h1>Adding Titles</h1><p>Adding a title to NCA is very simple in cases where the title already exists
 somewhere external (e.g., Library of Congress), but can take a lot more work
-for titles not indexed elsewhere. Here&rsquo;s our process:</p>
+for titles not indexed elsewhere.</p>
+<h2 id="existing-records">Existing Records</h2>
+<p>For existing records, you just go in to NCA and create a title, and it will
+validate the LCCN with your configured external server (<code>MARC_LOCATION_1</code> and
+<code>MARC_LOCATION_2</code> in NCA&rsquo;s settings). Usually this is Library of Congress, but
+any location can be used if it serves up a MARC record based on an LCCN.</p>
+<p>If you have titles in your production ONI, but they don&rsquo;t exist elsewhere, you
+can just use ONI directly, as it exposes the MARC XML. Point NCA to your local
+ONI server instead of, or in addition to, Library of Congress. This can be done
+by modifyting the NCA settings <code>MARC_LOCATION_1</code> and/or <code>MARC_LOCATION_2</code>.
+e.g., our setup looks like this:</p>
+<pre tabindex="0"><code>MARC_LOCATION_1=&#34;https://oregonnews.uoregon.edu/lccn/{{lccn}}/marc.xml&#34;
+MARC_LOCATION_2=&#34;https://chroniclingamerica.loc.gov/lccn/{{lccn}}/marc.xml&#34;
+</code></pre><h2 id="new-records">New Records</h2>
+<p>If you have a totally new record that isn&rsquo;t indexed in LoC <em>or</em> your ONI
+instance, you&rsquo;ll need to create a record and get it into NCA as well as your
+ONI staging and production systems.</p>
+<p>The process will likely be similar to ours, but you may have to adapt it.
+Here&rsquo;s how we do it:</p>
 <ul>
-<li>Provision a <em>real</em> record, including things like an LCCN
+<li>Provision a <em>real</em> record, including things like an LCCN (a unique identifier
+provisioned by the library of congress).
 <ul>
 <li>This is a must for us, otherwise our <a href="https://oregonnews.uoregon.edu/">Historic Oregon Newspapers</a>
 site will misrepresent information that could be extremely confusing to
 end-users looking for more details.</li>
 <li>Unfortunately this is black magic to me - we have a librarian who handles
-this and knows the right people to contact</li>
+this and knows the right people to contact.</li>
 </ul>
 </li>
 <li>Generate MARC XML for the title(s)
@@ -308,14 +319,13 @@ this and knows the right people to contact</li>
 <li>Upload the XML into NCA (Lists -&gt; Titles, &ldquo;Upload a MARC record&rdquo;). This
 creates records in staging and production ONI instances as well as a record
 &ldquo;stub&rdquo; in NCA.</li>
-<li>If you already have titles in ONI, and don&rsquo;t want to upload their MARC
-records, you can also point NCA to your local ONI server instead of, or in
-addition to, Library of Congress. This can be done by modifyting the NCA
-settings <code>MARC_LOCATION_1</code> and/or <code>MARC_LOCATION_2</code>. e.g.:
-<pre tabindex="0"><code>MARC_LOCATION_1=&#34;https://oregonnews.uoregon.edu/lccn/{{lccn}}/marc.xml&#34;
-MARC_LOCATION_2=&#34;https://chroniclingamerica.loc.gov/lccn/{{lccn}}/marc.xml&#34;
-</code></pre></li>
+<li>Make sure you are using your ONI instance as one of the MARC locations in
+NCA&rsquo;s settings (see above) so that titles in NCA can be validated once
+they&rsquo;re loaded into ONI.</li>
 </ul>
+<p>When uploading MARC records into NCA, note that they are queued up in the ONI
+Agent (our custom ONI command runner which automates what used to be
+command-line-only tasks)</p>
 <nav class="pagination" aria-label="Pagination">
 
   <a class="nav nav-prev" href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/technical/">← Prev - Technical Details</a>

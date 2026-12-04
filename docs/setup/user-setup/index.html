@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Users - Newspaper Curation App</title>
 <meta name="description" content="Creating a new NCA &#34;SysOp&#34;">
-<meta name="generator" content="Hugo 0.147.5">
+<meta name="generator" content="Hugo 0.171.0">
 <link rel="canonical" href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/user-setup/">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/theme.css">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/chroma.css">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/treeview-navigation.css">
 <script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/headerlink.js"></script>
 <script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/treeview-navigation.js"></script><meta property="og:url" content="https://uoregon-libraries.github.io/newspaper-curation-app/setup/user-setup/">
-  <meta property="og:site_name" content="Newspaper Curation App">
-  <meta property="og:title" content="Users">
-  <meta property="og:description" content="Creating a new NCA &#34;SysOp&#34;">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="setup">
+	<meta property="og:site_name" content="Newspaper Curation App">
+	<meta property="og:title" content="Users">
+	<meta property="og:description" content="Creating a new NCA &#34;SysOp&#34;">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="setup">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Users">
-  <meta name="twitter:description" content="Creating a new NCA &#34;SysOp&#34;">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Users">
+	<meta name="twitter:description" content="Creating a new NCA &#34;SysOp&#34;">
 
-  <meta itemprop="name" content="Users">
-  <meta itemprop="description" content="Creating a new NCA &#34;SysOp&#34;">
-  <meta itemprop="wordCount" content="322"></head>
+	<meta itemprop="name" content="Users">
+	<meta itemprop="description" content="Creating a new NCA &#34;SysOp&#34;">
+	<meta itemprop="wordCount" content="335"></head>
 <body>
   <div class="container"><div class="skip"><a href="#maincontent">Skip to main content</a></div>
 <header>
@@ -74,6 +74,14 @@
         href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/installation/"
         >
         <span class="label">Installation
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/"
+        >
+        <span class="label">Containers
         </span>
       </a></li>
   <li role="none">
@@ -186,14 +194,6 @@
   <li role="none">
       <a
         role="treeitem"
-        href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/fixing-live-batches/"
-        >
-        <span class="label">Replacing Live Issues
-        </span>
-      </a></li>
-  <li role="none">
-      <a
-        role="treeitem"
         href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/undo-batch-golive/"
         >
         <span class="label">&#34;Un-push&#34; Batch From Production
@@ -218,14 +218,6 @@
         href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/"
         >
         <span class="label">Developer&#39;s Guide
-        </span>
-      </a></li>
-  <li role="none">
-      <a
-        role="treeitem"
-        href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/not-compiling-locally/"
-        >
-        <span class="label">Not Compiling Locally
         </span>
       </a></li>
   <li role="none">
@@ -294,7 +286,7 @@ and most likely a dev or system administrator will need this role on an ongoing
 basis.</p>
 <p>To get the first sysop, follow the installation and configuration instructions,
 and then start the server in debug mode:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./bin/server -c ./settings --debug
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./bin/server -c ./settings --debug
 </span></span></code></pre></div><p>Debug, among other things, lets you fake a login via
 <code>http://your.site/users?debuguser=&lt;user&gt;</code>. NCA by default starts with a user
 named &ldquo;sysop&rdquo; with the sysop privileges. Simply replace <code>&lt;user&gt;</code> with <code>sysop</code>
@@ -318,12 +310,13 @@ deactivating users, etc.</p>
 and site manager(s) set up, stop NCA&rsquo;s HTTP listener. Subsequent startups
 should never use the <code>--debug</code> flag in a production environment.</p>
 <h2 id="development">Development</h2>
-<p>For development use, <code>scripts/localdev.sh</code> already runs the server in debug
+<p>For development use, the default podman dev setup runs the server in debug
 mode. Assuming you follow the <a href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/">development guide&rsquo;s</a> instructions,
 you&rsquo;ll always be in debug mode and able to fake any login, including sysop.</p>
+<p>(you can manually force debug mode via <code>NCA_DEBUG=true</code> in <code>.env</code>).</p>
 <nav class="pagination" aria-label="Pagination">
 
-  <a class="nav nav-prev" href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/installation/">← Prev - Installation</a>
+  <a class="nav nav-prev" href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/">← Prev - Containers</a>
 
   <a class="nav nav-next" href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/creating-publishers/">Next - Onboarding A Publisher →</a></nav>
 <footer><p class="powered">Powered by <a href="https://gohugo.io">Hugo</a>.

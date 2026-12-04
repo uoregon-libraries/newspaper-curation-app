@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Containers - Newspaper Curation App</title>
+<meta name="description" content="Running NCA with podman compose">
+<meta name="generator" content="Hugo 0.171.0">
+<link rel="canonical" href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/">
+<link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/theme.css">
+<link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/chroma.css">
+<link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/treeview-navigation.css">
+<script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/headerlink.js"></script>
+<script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/treeview-navigation.js"></script><meta property="og:url" content="https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/">
+	<meta property="og:site_name" content="Newspaper Curation App">
+	<meta property="og:title" content="Containers">
+	<meta property="og:description" content="Running NCA with podman compose">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="setup">
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Containers">
+	<meta name="twitter:description" content="Running NCA with podman compose">
+
+	<meta itemprop="name" content="Containers">
+	<meta itemprop="description" content="Running NCA with podman compose">
+	<meta itemprop="wordCount" content="1436"></head>
+<body>
+  <div class="container"><div class="skip"><a href="#maincontent">Skip to main content</a></div>
+<header>
+<h1>Newspaper Curation App</h1><a href="https://github.com/uoregon-libraries/newspaper-curation-app/" class="github"><img src="https://uoregon-libraries.github.io/newspaper-curation-app/images/github-mark-white.svg" alt="NCA on Github"></a>
+</header>
+<div class="content-container"><div class="sidebar">
+  
+  <nav aria-labelledby="table-of-contents">
+    <h2 id="table-of-contents" class="sr-only">Table Of Contents</h2>
+    <ul class="treeview-navigation" role="tree" aria-label="Contents">
+      <li role="none">
+        <a role="treeitem"  href="https://uoregon-libraries.github.io/newspaper-curation-app/">
+          <span class="label">Home</span>
+        </a>
+      </li><li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/"
+        aria-owns="subtree--newspaper-curation-app-setup-"
+          aria-expanded="true">
+        <span class="label"><span class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" viewBox="0 0 24 24">
+              <polygon points="2,3 22,11 2,20"></polygon>
+            </svg>
+          </span>Setup and Installation
+        </span>
+      </a><ul role="group" aria-label="Setup and Installation" id="subtree--newspaper-curation-app-setup-"><li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/services/"
+        >
+        <span class="label">Services and Apps
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/server-setup/"
+        >
+        <span class="label">Server Setup
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/installation/"
+        >
+        <span class="label">Installation
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/"
+        aria-current="page"
+        >
+        <span class="label">Containers
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/user-setup/"
+        >
+        <span class="label">Users
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/creating-publishers/"
+        >
+        <span class="label">Onboarding A Publisher
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/sftpgo-integration/"
+        >
+        <span class="label">SFTPGo Integration
+        </span>
+      </a></li>
+  </ul></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/specs/"
+        aria-owns="subtree--newspaper-curation-app-specs-"
+          aria-expanded="false">
+        <span class="label"><span class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" viewBox="0 0 24 24">
+              <polygon points="2,3 22,11 2,20"></polygon>
+            </svg>
+          </span>NCA Terms, Specs, and Information
+        </span>
+      </a><ul role="group" aria-label="NCA Terms, Specs, and Information" id="subtree--newspaper-curation-app-specs-"><li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/specs/glossary/"
+        >
+        <span class="label">Glossary
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/specs/upload-specs/"
+        >
+        <span class="label">Uploads: Folder and File Specs
+        </span>
+      </a></li>
+  </ul></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/"
+        aria-owns="subtree--newspaper-curation-app-workflow-"
+          aria-expanded="false">
+        <span class="label"><span class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" viewBox="0 0 24 24">
+              <polygon points="2,3 22,11 2,20"></polygon>
+            </svg>
+          </span>Workflow
+        </span>
+      </a><ul role="group" aria-label="Workflow" id="subtree--newspaper-curation-app-workflow-"><li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/technical/"
+        >
+        <span class="label">Technical Details
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/adding-titles/"
+        >
+        <span class="label">Adding Titles
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/handling-page-review-problems/"
+        >
+        <span class="label">Handling Page Review Problems
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/fixing-stuck-issues/"
+        >
+        <span class="label">Fixing &#34;Stuck&#34; Issues
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/fixing-flagged-workflow-issues/"
+        >
+        <span class="label">Fixing Flagged Workflow Issues
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/undo-batch-golive/"
+        >
+        <span class="label">&#34;Un-push&#34; Batch From Production
+        </span>
+      </a></li>
+  </ul></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/"
+        aria-owns="subtree--newspaper-curation-app-contributing-"
+          aria-expanded="false">
+        <span class="label"><span class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" viewBox="0 0 24 24">
+              <polygon points="2,3 22,11 2,20"></polygon>
+            </svg>
+          </span>Contributing
+        </span>
+      </a><ul role="group" aria-label="Contributing" id="subtree--newspaper-curation-app-contributing-"><li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/"
+        >
+        <span class="label">Developer&#39;s Guide
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/documentation/"
+        >
+        <span class="label">Contributing to Documentation
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/testing/"
+        >
+        <span class="label">Testing
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-howto/"
+        aria-owns="subtree--newspaper-curation-app-contributing-dev-howto-"
+          aria-expanded="false">
+        <span class="label"><span class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" viewBox="0 0 24 24">
+              <polygon points="2,3 22,11 2,20"></polygon>
+            </svg>
+          </span>How do I...?
+        </span>
+      </a><ul role="group" aria-label="How do I...?" id="subtree--newspaper-curation-app-contributing-dev-howto-"><li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-howto/add-job-types/"
+        >
+        <span class="label">Add Job Types
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-howto/add-config-items/"
+        >
+        <span class="label">Add Configuration Settings
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-howto/add-privileges/"
+        >
+        <span class="label">Add Privileges / Roles
+        </span>
+      </a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+  </nav>
+</div>
+
+
+<main id="maincontent"><h1>Containers</h1><p>NCA&rsquo;s compose setup runs the whole suite in containers. All dev is
+containerized (see the <a href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/">Developer&rsquo;s Guide</a> for dev-specific setup),
+and production will be, too. Eventually.</p>
+<p><strong>We haven&rsquo;t moved our own production systems to this setup yet.</strong> It&rsquo;s
+designed with production in mind, but treat this page as a starting point!
+These docs were AI-generated and haven&rsquo;t been used by us yet to know what to
+trim or rewrite.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>Rootless <a href="https://podman.io/">Podman</a> and
+<a href="https://github.com/containers/podman-compose">podman-compose</a>. The setup
+is built for podman (the systemd unit, <code>scripts/compose</code>, and the log files
+below all assume it), so Docker isn&rsquo;t supported.</li>
+<li>Two <a href="https://github.com/open-oni/open-oni">Open ONI</a> sites (staging and production), each with an <a href="https://github.com/open-oni/oni-agent">ONI
+Agent</a> the NCA host can reach</li>
+<li>An authenticating proxy (e.g., Apache) in front of the stack. See
+<a href="../../newspaper-curation-app/setup/containers/#security">Security</a>.</li>
+</ul>
+<h2 id="how-its-put-together">How it&rsquo;s put together</h2>
+<p>Services in the core stack (what production runs):</p>
+<ul>
+<li><code>proxy</code>: Caddy, the stack&rsquo;s only published HTTP port. It sends page images
+(<code>/images/iiif/...</code>) to RAIS and everything else to NCA.</li>
+<li><code>web</code>: NCA&rsquo;s web server</li>
+<li><code>workers</code>: NCA&rsquo;s job runner</li>
+<li><code>db</code>: MariaDB</li>
+<li><code>iiif</code>: RAIS, serving page images to NCA&rsquo;s metadata entry and review pages</li>
+</ul>
+<p>Optional services, enabled by profiles (<code>COMPOSE_PROFILES</code> in <code>.env</code>):</p>
+<ul>
+<li><code>sftpgo</code>: SFTPGo for publisher uploads, if you don&rsquo;t run it elsewhere</li>
+<li><code>local-dev</code>: staging and production ONI stacks with agents. <strong>Dev only.</strong></li>
+<li><code>tools</code>: the <code>cli</code> service, for one-off commands (see below)</li>
+</ul>
+<p><code>web</code> and <code>workers</code> both migrate the database when they start, taking turns
+via a lock, so upgrades are just a rebuild and restart.</p>
+<h2 id="configuration">Configuration</h2>
+<p>Everything that varies by environment lives in <code>.env</code>, which compose
+interpolates into <code>compose.yml</code>. Required values use <code>:?</code>, so the stack
+refuses to start if they&rsquo;re missing. Copy <code>.env.example</code> and read every
+setting: its defaults are for dev, and several of them (debug mode, the SFTPGo
+seed) must never be used in production.</p>
+<p>NCA&rsquo;s public URL (<code>PUBLIC_URL</code>) is built from pieces. In production, the
+browser reaches NCA through your authenticating proxy, usually on https&rsquo;s
+standard port, so you&rsquo;d set something like:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>PUBLIC_SCHEME<span style="color:#f92672">=</span>https
+</span></span><span style="display:flex;"><span>PUBLIC_HOST<span style="color:#f92672">=</span>nca.example.edu
+</span></span><span style="display:flex;"><span>PUBLIC_PORT<span style="color:#f92672">=</span><span style="color:#ae81ff">443</span>
+</span></span><span style="display:flex;"><span>PUBLIC_PORT_SUFFIX<span style="color:#f92672">=</span>
+</span></span></code></pre></div><p><code>PUBLIC_PORT_SUFFIX</code> is the URL&rsquo;s port with its colon (e.g., <code>:8443</code>), blank
+for the scheme&rsquo;s default port. Compose can&rsquo;t derive it, so set it to agree
+with <code>PUBLIC_PORT</code>. <code>PUBLIC_PORT</code> is the port the <em>browser</em> sees; only the
+dev override publishes the stack on it.</p>
+<p>If NCA doesn&rsquo;t live at the root of its host, set <code>NCA_URL_PATH</code> (e.g.,
+<code>/nca</code> for <code>https://nca.example.edu/nca</code>). Only NCA moves: page images are
+always at <code>/images/iiif</code> from the host&rsquo;s root. NCA builds its routes and links
+with the path, so the authenticating proxy forwards both paths to the stack
+unchanged rather than stripping them. With Apache, for instance:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-apache" data-lang="apache"><span style="display:flex;"><span>ProxyPass        <span style="color:#e6db74">/nca</span>         http://127.0.0.1:8080/nca
+</span></span><span style="display:flex;"><span>ProxyPassReverse <span style="color:#e6db74">/nca</span>         http://127.0.0.1:8080/nca
+</span></span><span style="display:flex;"><span>ProxyPass        <span style="color:#e6db74">/images/iiif</span> http://127.0.0.1:8080/images/iiif
+</span></span><span style="display:flex;"><span>ProxyPassReverse <span style="color:#e6db74">/images/iiif</span> http://127.0.0.1:8080/images/iiif
+</span></span></code></pre></div><p><code>CADDY_ROOT_REDIRECT</code> makes the stack&rsquo;s proxy redirect a request for the bare
+root (<code>/</code>) to the given path. <code>.env.example</code> sets it to <code>NCA_URL_PATH</code> so dev
+can just visit the host. Leave it blank for no redirect.</p>
+<p>NCA itself reads its usual settings file: the image contains
+<code>settings-example</code> verbatim, and <code>compose.yml</code> overrides values with <code>NCA_*</code>
+environment variables (NCA&rsquo;s normal environment override mechanism). Every
+setting that can differ between environments is exposed this way, so <code>.env</code>
+is all you configure. The rest (binary paths, workflow paths, template paths,
+and internal service addresses) are fixed by the image and <code>compose.yml</code>. If
+a setting you need to change isn&rsquo;t exposed, add it to <code>x-nca-env</code> in
+<code>compose.yml</code> and to <code>.env.example</code>, rather than working around it.</p>
+<p><code>compose.override.yml</code> is for structural changes only: published ports,
+volumes bound to host directories, and logging. A production override might
+look like this:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">services</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># Only the authenticating proxy should be able to reach this. It&#39;s not</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># PUBLIC_PORT: that&#39;s the port the browser uses on the proxy.</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">proxy</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">ports</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#e6db74">&#34;127.0.0.1:8080:80&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">logging</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">driver</span>: <span style="color:#ae81ff">k8s-file</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">options</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">path</span>: <span style="color:#ae81ff">/path/to/nca/logs/proxy.log</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># Every other service you run gets its own log file, too (see Logs)</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">web</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">logging</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">driver</span>: <span style="color:#ae81ff">k8s-file</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">options</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">path</span>: <span style="color:#ae81ff">/path/to/nca/logs/web.log</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">workers</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">logging</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">driver</span>: <span style="color:#ae81ff">k8s-file</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">options</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">path</span>: <span style="color:#ae81ff">/path/to/nca/logs/workers.log</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">cli</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">logging</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">driver</span>: <span style="color:#ae81ff">k8s-file</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">options</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">path</span>: <span style="color:#ae81ff">/path/to/nca/logs/cli.log</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">db</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">logging</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">driver</span>: <span style="color:#ae81ff">k8s-file</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">options</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">path</span>: <span style="color:#ae81ff">/path/to/nca/logs/db.log</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">iiif</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">logging</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">driver</span>: <span style="color:#ae81ff">k8s-file</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">options</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">path</span>: <span style="color:#ae81ff">/path/to/nca/logs/iiif.log</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">sftpgo</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">logging</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">driver</span>: <span style="color:#ae81ff">k8s-file</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">options</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">path</span>: <span style="color:#ae81ff">/path/to/nca/logs/sftpgo.log</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">volumes</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">news</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">driver</span>: <span style="color:#ae81ff">local</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">driver_opts</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">type</span>: <span style="color:#ae81ff">none</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">o</span>: <span style="color:#ae81ff">bind</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">device</span>: <span style="color:#ae81ff">/path/to/nca/volumes/news</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">batches</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">driver</span>: <span style="color:#ae81ff">local</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">driver_opts</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">type</span>: <span style="color:#ae81ff">none</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">o</span>: <span style="color:#ae81ff">bind</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">device</span>: <span style="color:#ae81ff">/path/to/nca/volumes/batches</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">issue-cache</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">driver</span>: <span style="color:#ae81ff">local</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">driver_opts</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">type</span>: <span style="color:#ae81ff">none</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">o</span>: <span style="color:#ae81ff">bind</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">device</span>: <span style="color:#ae81ff">/path/to/nca/volumes/issue-cache</span>
+</span></span></code></pre></div><p>Use absolute paths, not <code>${PWD}</code>: <code>driver_opts</code> are baked in when a volume is
+created, so a bad path sticks until you remove the volume. Giving a service
+from a disabled profile (e.g., <code>sftpgo</code>) a log file doesn&rsquo;t enable it.</p>
+<p>Variables exported in the shell override <code>.env</code>, so be careful running
+compose from an environment that sets things like <code>DB_PASSWORD</code>.</p>
+<h2 id="volumes">Volumes</h2>
+<ul>
+<li><code>news</code>: NCA&rsquo;s workflow tree, mounted at <code>/mnt/news</code>: uploads (<code>sftp</code>,
+<code>scans</code>), <code>page-review</code>, <code>workflow</code>, <code>outgoing</code>, <code>batch-archive</code>, <code>backup</code>,
+and <code>errors</code>. The paths match <code>settings-example</code>.
+<ul>
+<li>The workflow and outgoing directories <em>must</em> share this one mount. Batches
+are built by hard-linking workflow files, which fails across mounts even
+when both are the same filesystem underneath.</li>
+</ul>
+</li>
+<li><code>batches</code>: batches&rsquo; live files (<code>BATCH_PRODUCTION_PATH</code>), mounted at
+<code>/mnt/batches</code>. Your ONI servers need to read these.</li>
+<li><code>issue-cache</code>: NCA&rsquo;s cache of issue data, much of it from the live site.
+It&rsquo;s rebuildable, but that takes a long time.</li>
+<li><code>db</code>: MariaDB&rsquo;s data</li>
+<li><code>locks</code>: coordinates migrations between containers</li>
+<li><code>sftpgo-home</code>, <code>sftpgo-backups</code>: SFTPGo&rsquo;s data, if you use the <code>sftpgo</code>
+profile</li>
+</ul>
+<p>Volume names are prefixed with the compose project name, so set
+<code>COMPOSE_PROJECT_NAME</code> in <code>.env</code>. Changing it later orphans the old volumes
+rather than renaming them.</p>
+<p>With SELinux, containers can only read host directories that are labeled for
+it, e.g.:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo semanage fcontext -a -t container_file_t <span style="color:#e6db74">&#39;/path/to/nca/volumes(/.*)?&#39;</span>
+</span></span><span style="display:flex;"><span>sudo restorecon -R /path/to/nca/volumes
+</span></span></code></pre></div><p>Network storage (e.g., NFS) has its own rules for rootless containers; make
+sure the podman user can read and write it before pointing volumes there.</p>
+<h2 id="security">Security</h2>
+<p>NCA doesn&rsquo;t authenticate anybody. It trusts the <code>X-Remote-User</code> header to say
+who&rsquo;s logged in, and the proxy passes that header through untouched. So:</p>
+<ul>
+<li>Something in front of the stack (e.g., Apache) <em>must</em> authenticate users and
+set <code>X-Remote-User</code>, overwriting anything the client sent.</li>
+<li>Nothing else may reach the published port. Bind it to localhost if the
+authenticating proxy is on the same host, or firewall it.</li>
+<li>Never set <code>NCA_DEBUG</code> in production: debug mode lets anybody act as any
+user.</li>
+</ul>
+<p>Caddy trusts <code>X-Forwarded-For</code> from <code>CADDY_TRUSTED_PROXIES</code> (private ranges
+by default) so logs show real client IPs; rootless podman&rsquo;s port forwarding
+hides them otherwise.</p>
+<h2 id="logs">Logs</h2>
+<p><code>compose.yml</code> leaves logging to the override, so dev gets podman&rsquo;s default
+log driver (usually journald), and doesn&rsquo;t collect log files. The production
+override example sends each service&rsquo;s stdout/stderr to its own file instead,
+so logs survive container recreation. <code>podman compose logs</code> reads either.</p>
+<p>For log files:</p>
+<ul>
+<li>The directory must be an absolute path and must already exist, or
+containers won&rsquo;t start. Keep it outside the checkout.</li>
+<li>Rotate the files, e.g., with logrotate&rsquo;s <code>copytruncate</code>. Don&rsquo;t also set a
+podman log size limit: when a file hits it, conmon empties the file, which
+fights logrotate.</li>
+<li>A service the override doesn&rsquo;t give a log file uses podman&rsquo;s default
+driver, so give one to any service you add.</li>
+</ul>
+<h2 id="running-commands">Running commands</h2>
+<p>These examples run compose through <code>scripts/compose</code>, which turns
+<code>COMPOSE_PROFILES</code> into <code>--profile</code> flags. podman-compose before 1.6.0 ignores
+<code>COMPOSE_PROFILES</code>, and servers are often stuck with an older distro package.
+With 1.6.0 or newer, plain <code>podman compose</code> works just as well.</p>
+<p>One-off commands run in the <code>cli</code> service. NCA binaries don&rsquo;t need <code>-c</code>,
+since the container sets <code>NCA_CONFIG</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>scripts/compose --profile tools run --rm --no-deps cli queue-batches
+</span></span><span style="display:flex;"><span>scripts/compose --profile tools run --rm --no-deps cli delete-live-done-issues
+</span></span></code></pre></div><p>Keep <code>--no-deps</code>: it guarantees a one-off command never starts services that
+were stopped on purpose. Add <code>-T</code> when running from cron or anything else
+without a terminal.</p>
+<h2 id="running-under-systemd">Running under systemd</h2>
+<p><code>docker/nca@.service</code> runs the stack as a rootless podman <em>user</em> unit. The
+podman user needs lingering (<code>sudo loginctl enable-linger &lt;user&gt;</code>) so the unit
+starts at boot without anybody logging in.</p>
+<p>The unit is a template, which keeps host paths out of the repository: the
+instance name is the checkout&rsquo;s path, escaped, and the unit uses it as its
+working directory. As the podman user, from the checkout:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p ~/.config/systemd/user
+</span></span><span style="display:flex;"><span>cp docker/nca@.service ~/.config/systemd/user/
+</span></span><span style="display:flex;"><span>systemctl --user daemon-reload
+</span></span><span style="display:flex;"><span>systemctl --user enable --now <span style="color:#e6db74">&#34;nca@</span><span style="color:#66d9ef">$(</span>systemd-escape --path <span style="color:#e6db74">&#34;</span>$PWD<span style="color:#e6db74">&#34;</span><span style="color:#66d9ef">)</span><span style="color:#e6db74">.service&#34;</span>
+</span></span></code></pre></div><p>Copy the unit rather than using <code>systemctl link</code>, and copy it again (then
+<code>daemon-reload</code>) whenever it changes. <code>systemctl --user</code> needs the user&rsquo;s own
+session, so <code>ssh</code> in as the podman user rather than switching users with
+<code>sudo</code>.</p>
+<h2 id="upgrades">Upgrades</h2>
+<p>Pull the new code, rebuild, and restart:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>scripts/compose build
+</span></span><span style="display:flex;"><span>systemctl --user restart <span style="color:#e6db74">&#34;nca@</span><span style="color:#66d9ef">$(</span>systemd-escape --path <span style="color:#e6db74">&#34;</span>$PWD<span style="color:#e6db74">&#34;</span><span style="color:#66d9ef">)</span><span style="color:#e6db74">.service&#34;</span>
+</span></span></code></pre></div><p>Database migrations run automatically on startup. The image build gets NCA&rsquo;s
+version from <code>git describe --tags</code>, so build from a git clone that has the
+release tags. A source tarball or a linked worktree (where <code>.git</code> is a file)
+can&rsquo;t build the image.</p>
+<nav class="pagination" aria-label="Pagination">
+
+  <a class="nav nav-prev" href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/installation/">← Prev - Installation</a>
+
+  <a class="nav nav-next" href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/user-setup/">Next - Users →</a></nav>
+<footer><p class="powered">Powered by <a href="https://gohugo.io">Hugo</a>.
+</footer>
+      </main>
+    </div>
+
+  </div>
+</body>
+</html>

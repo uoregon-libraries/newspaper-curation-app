@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Testing - Newspaper Curation App</title>
 <meta name="description" content="Automated and manual testing of NCA">
-<meta name="generator" content="Hugo 0.147.5">
+<meta name="generator" content="Hugo 0.171.0">
 <link rel="canonical" href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/testing/">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/theme.css">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/chroma.css">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/treeview-navigation.css">
 <script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/headerlink.js"></script>
 <script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/treeview-navigation.js"></script><meta property="og:url" content="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/testing/">
-  <meta property="og:site_name" content="Newspaper Curation App">
-  <meta property="og:title" content="Testing">
-  <meta property="og:description" content="Automated and manual testing of NCA">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="contributing">
+	<meta property="og:site_name" content="Newspaper Curation App">
+	<meta property="og:title" content="Testing">
+	<meta property="og:description" content="Automated and manual testing of NCA">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="contributing">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Testing">
-  <meta name="twitter:description" content="Automated and manual testing of NCA">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Testing">
+	<meta name="twitter:description" content="Automated and manual testing of NCA">
 
-  <meta itemprop="name" content="Testing">
-  <meta itemprop="description" content="Automated and manual testing of NCA">
-  <meta itemprop="wordCount" content="259"></head>
+	<meta itemprop="name" content="Testing">
+	<meta itemprop="description" content="Automated and manual testing of NCA">
+	<meta itemprop="wordCount" content="282"></head>
 <body>
   <div class="container"><div class="skip"><a href="#maincontent">Skip to main content</a></div>
 <header>
@@ -74,6 +74,14 @@
         href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/installation/"
         >
         <span class="label">Installation
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/"
+        >
+        <span class="label">Containers
         </span>
       </a></li>
   <li role="none">
@@ -185,14 +193,6 @@
   <li role="none">
       <a
         role="treeitem"
-        href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/fixing-live-batches/"
-        >
-        <span class="label">Replacing Live Issues
-        </span>
-      </a></li>
-  <li role="none">
-      <a
-        role="treeitem"
         href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/undo-batch-golive/"
         >
         <span class="label">&#34;Un-push&#34; Batch From Production
@@ -217,14 +217,6 @@
         href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/"
         >
         <span class="label">Developer&#39;s Guide
-        </span>
-      </a></li>
-  <li role="none">
-      <a
-        role="treeitem"
-        href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/not-compiling-locally/"
-        >
-        <span class="label">Not Compiling Locally
         </span>
       </a></li>
   <li role="none">
@@ -289,7 +281,7 @@
 
 <main id="maincontent"><h1>Testing</h1><h2 id="unit-testing">Unit Testing</h2>
 <p>Running unit tests is easy:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>make test
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>make test
 </span></span></code></pre></div><p>This compiles all of the code and tests any <code>*_test.go</code> files. Test coverage is
 spotty at best right now, but the compile-time checks, and static analysis run
 by <code>make</code>, catch most of the kinds of problems you&rsquo;d test for in
@@ -299,18 +291,18 @@ PHP/Ruby/Python/etc (variable typos, misuse of a function, etc.)</p>
 <p>Manually testing NCA can be time-consuming, as you have to find, copy, and then
 load issues into NCA, enter metadata, etc. If you repeat this often enough, you
 may find the project&rsquo;s &ldquo;test&rdquo; directory helpful. It contains documentation and
-scripts which are meant to make real-world-like testing a lot easier.</p>
-<p>To use the manual test scripts/recipes, you will need to use the recommended
-development approach (<a href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/#hybrid-developer">&ldquo;Hybrid Developer&rdquo;</a>) or the scripts&rsquo; behavior will
-not be defined.</p>
-<p>View the README.md file in the test directory for details.</p>
+tools which are meant to make real-world-like testing a lot easier.</p>
+<p>A test-only stack can be run via <code>test/stack/compose</code>. This is basically the
+same as the <a href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/">dev stack</a>, but force-configured for a test environment: your
+dev environment / overrides aren&rsquo;t used, it has its own data volumes, etc.</p>
+<p>There are also a few test recipes to do end-to-end &ldquo;automanual&rdquo; test runs. View
+the README.md file in the test directory for details.</p>
 <h3 id="saving-state">Saving State</h3>
-<p>At any time you can save and restore the application&rsquo;s state via the top-level
-<code>manage</code> script. This script has a variety of commands, but <code>./manage backup</code>
-and <code>./manage restore</code> will back up or restore <strong>all files</strong> in the fake mount
-as well as all data volumes for NCA, assuming your docker install puts data in
-<code>/var/lib/docker/volumes</code> and you don&rsquo;t change the project name from the
-default of &ldquo;nca&rdquo;.</p>
+<p>At any time you can save and restore a stack&rsquo;s state with <code>scripts/savepoint save &lt;name&gt;</code> and <code>scripts/savepoint restore &lt;name&gt;</code>. A save point holds <strong>all
+files</strong> in the stack&rsquo;s workflow tree as well as its data volumes (databases,
+Solr indexes, etc.), using <code>podman volume export</code> and <code>import</code>. Dev save points
+go in <code>backup/</code>; the test stack&rsquo;s helpers (see the test README) keep its save
+points in <code>test/var/savepoints</code>.</p>
 <p>This can be very handy for verifying a process such as generating batches,
 where you may want to have the same initial state, but see what happens as you
 tweak settings (or code).</p>
