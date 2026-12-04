@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Handling Page Review Problems - Newspaper Curation App</title>
 <meta name="description" content="Dealing with problems created when issues are in the &#34;page review&#34; area of NCA">
-<meta name="generator" content="Hugo 0.147.5">
+<meta name="generator" content="Hugo 0.171.0">
 <link rel="canonical" href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/handling-page-review-problems/">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/theme.css">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/chroma.css">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/treeview-navigation.css">
 <script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/headerlink.js"></script>
 <script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/treeview-navigation.js"></script><meta property="og:url" content="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/handling-page-review-problems/">
-  <meta property="og:site_name" content="Newspaper Curation App">
-  <meta property="og:title" content="Handling Page Review Problems">
-  <meta property="og:description" content="Dealing with problems created when issues are in the &#34;page review&#34; area of NCA">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="workflow">
+	<meta property="og:site_name" content="Newspaper Curation App">
+	<meta property="og:title" content="Handling Page Review Problems">
+	<meta property="og:description" content="Dealing with problems created when issues are in the &#34;page review&#34; area of NCA">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="workflow">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Handling Page Review Problems">
-  <meta name="twitter:description" content="Dealing with problems created when issues are in the &#34;page review&#34; area of NCA">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Handling Page Review Problems">
+	<meta name="twitter:description" content="Dealing with problems created when issues are in the &#34;page review&#34; area of NCA">
 
-  <meta itemprop="name" content="Handling Page Review Problems">
-  <meta itemprop="description" content="Dealing with problems created when issues are in the &#34;page review&#34; area of NCA">
-  <meta itemprop="wordCount" content="506"></head>
+	<meta itemprop="name" content="Handling Page Review Problems">
+	<meta itemprop="description" content="Dealing with problems created when issues are in the &#34;page review&#34; area of NCA">
+	<meta itemprop="wordCount" content="506"></head>
 <body>
   <div class="container"><div class="skip"><a href="#maincontent">Skip to main content</a></div>
 <header>
@@ -74,6 +74,14 @@
         href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/installation/"
         >
         <span class="label">Installation
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/"
+        >
+        <span class="label">Containers
         </span>
       </a></li>
   <li role="none">
@@ -186,14 +194,6 @@
   <li role="none">
       <a
         role="treeitem"
-        href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/fixing-live-batches/"
-        >
-        <span class="label">Replacing Live Issues
-        </span>
-      </a></li>
-  <li role="none">
-      <a
-        role="treeitem"
         href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/undo-batch-golive/"
         >
         <span class="label">&#34;Un-push&#34; Batch From Production
@@ -218,14 +218,6 @@
         href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/"
         >
         <span class="label">Developer&#39;s Guide
-        </span>
-      </a></li>
-  <li role="none">
-      <a
-        role="treeitem"
-        href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/not-compiling-locally/"
-        >
-        <span class="label">Not Compiling Locally
         </span>
       </a></li>
   <li role="none">
@@ -306,10 +298,10 @@ very ugly.</p>
 <h3 id="identify-the-deleted-issues">Identify the deleted issues</h3>
 <p>If you don&rsquo;t know offhand what&rsquo;s been deleted, but you&rsquo;ve seen log errors about
 the page review location, this might help.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat /var/log/nca-* | grep <span style="color:#e6db74">&#34; - ERROR - &#34;</span> | <span style="color:#ae81ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>    sed <span style="color:#e6db74">&#39;s|^.* - ERROR - ||&#39;</span> | <span style="color:#ae81ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>    sed <span style="color:#e6db74">&#39;s|^.* \(/mnt/news/.*\): no such file or directory$|\1|&#39;</span> | <span style="color:#ae81ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>    sort | uniq -c | sort -n
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat /var/log/nca-* | grep <span style="color:#e6db74">&#34; - ERROR - &#34;</span> | <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>    sed <span style="color:#e6db74">&#39;s|^.* - ERROR - ||&#39;</span> | <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>    sed <span style="color:#e6db74">&#39;s|^.* \(/mnt/news/.*\): no such file or directory$|\1|&#39;</span> | <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>    sort | uniq -c | sort -n
 </span></span></code></pre></div><p>This will find all error logs that are due to file or directory being missing.
 It will likely catch other problems than just page-review deletions, but those
 can be useful as well. Just note that things like NFS drop can result in
@@ -324,11 +316,11 @@ the changing bits so the unique issues can be aggregated and counted)</p>
 <h3 id="fix-the-data">Fix the data</h3>
 <p>First, <strong>verify</strong> that the issues are in fact not on the filesystem. If you
 see errors about database id 9971, you can query its location:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#66d9ef">location</span> <span style="color:#66d9ef">FROM</span> issues <span style="color:#66d9ef">WHERE</span> id<span style="color:#f92672">=</span><span style="color:#ae81ff">9971</span>;
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#66d9ef">location</span> <span style="color:#66d9ef">FROM</span> issues <span style="color:#66d9ef">WHERE</span> id<span style="color:#f92672">=</span><span style="color:#ae81ff">9971</span>;
 </span></span></code></pre></div><p>If that location exists, the problem you have is <em>not</em> what is described here.</p>
 <p>Assuming the locations are indeed deleted, gather up all your database ids. If
 you had errors with ids 9971, 9975, and 9990:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">UPDATE</span> issues <span style="color:#66d9ef">SET</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">UPDATE</span> issues <span style="color:#66d9ef">SET</span>
 </span></span><span style="display:flex;"><span>    error <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;manually deleted from page-review step&#39;</span>,
 </span></span><span style="display:flex;"><span>    workflow_step <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;UnfixableMetadataError&#39;</span>,
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">location</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#39;&#39;</span>,
@@ -338,7 +330,7 @@ you had errors with ids 9971, 9975, and 9990:</p>
 <h3 id="delete-backups">Delete backups?</h3>
 <p>If the issues are completely ruined and the backups are known to be bad, you
 should delete them. Get their locations from the database:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> backup_location <span style="color:#66d9ef">FROM</span> issues <span style="color:#66d9ef">WHERE</span> id <span style="color:#66d9ef">IN</span> (<span style="color:#ae81ff">9971</span>, <span style="color:#ae81ff">9975</span>, <span style="color:#ae81ff">9990</span>);
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> backup_location <span style="color:#66d9ef">FROM</span> issues <span style="color:#66d9ef">WHERE</span> id <span style="color:#66d9ef">IN</span> (<span style="color:#ae81ff">9971</span>, <span style="color:#ae81ff">9975</span>, <span style="color:#ae81ff">9990</span>);
 </span></span></code></pre></div><p>Remove these locations from disk.</p>
 <nav class="pagination" aria-label="Pagination">
 

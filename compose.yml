@@ -90,8 +90,11 @@ x-nca: &nca
   build:
     context: .
     dockerfile: docker/Dockerfile-app
-    args:
-      NCA_VERSION: ${NCA_VERSION:-unknown}
+    # The image build runs "git describe" for NCA's version (see the
+    # Dockerfile's "version" stage). This form, not a map, for older
+    # podman-compose.
+    additional_contexts:
+      - git=.git
   environment: *nca-env
   networks:
     nca: {}
@@ -120,6 +123,7 @@ services:
     environment:
       CADDY_DEBUG: ${CADDY_DEBUG:-}
       CADDY_TRUSTED_PROXIES: ${CADDY_TRUSTED_PROXIES:-static private_ranges}
+      CADDY_ROOT_REDIRECT: ${CADDY_ROOT_REDIRECT:-}
     depends_on:
       - web
       - iiif

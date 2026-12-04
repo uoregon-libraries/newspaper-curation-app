@@ -1,53 +1,64 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Setup and Installation on Newspaper Curation App</title>
-    <link>https://uoregon-libraries.github.io/newspaper-curation-app/setup/</link>
-    <description>Recent content in Setup and Installation on Newspaper Curation App</description>
-    <generator>Hugo</generator>
-    <language>en-us</language>
-    <atom:link href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Services and Apps</title>
-      <link>https://uoregon-libraries.github.io/newspaper-curation-app/setup/services/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://uoregon-libraries.github.io/newspaper-curation-app/setup/services/</guid>
-      <description>&lt;p&gt;You should at least understand everything in this document at a high level&#xA;before moving on to the setup/installation documents, as the NCA suite is a set&#xA;of tools, not a single application that does it all.&lt;/p&gt;&#xA;&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;&#xA;&lt;p&gt;NCA has two key services which you&amp;rsquo;ll have to have running in the background at&#xA;all times, several binaries you&amp;rsquo;ll need to use occasionally for regular tasks,&#xA;and of course the various external services (such as a IIIF server, SFTP&#xA;server, MySQL / MariaDB, Apache / nginx, Open ONI and the ONI Agent, etc.).&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Server Setup</title>
-      <link>https://uoregon-libraries.github.io/newspaper-curation-app/setup/server-setup/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://uoregon-libraries.github.io/newspaper-curation-app/setup/server-setup/</guid>
-      <description>&lt;h2 id=&#34;human-requirements&#34;&gt;Human Requirements&lt;/h2&gt;&#xA;&lt;p&gt;Unfortunately, this process is still technical enough that you will need a&#xA;devops person to at least get the system set up for processing. You&amp;rsquo;ll also&#xA;need people who can reorder PDF pages (if necessary) as well as people who can&#xA;enter and review newspaper issue metadata.&lt;/p&gt;&#xA;&lt;p&gt;Somebody will want to monitor the output from the various automated processes,&#xA;such as QCing generated batches on a staging server prior to loading in&#xA;production, as there is still a great deal of room for human error.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Installation</title>
-      <link>https://uoregon-libraries.github.io/newspaper-curation-app/setup/installation/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://uoregon-libraries.github.io/newspaper-curation-app/setup/installation/</guid>
-      <description>&lt;h2 id=&#34;development&#34;&gt;Development&lt;/h2&gt;&#xA;&lt;p&gt;If you&amp;rsquo;re developing on NCA, installation will differ from standing up a&#xA;production server. Please see our &lt;a href=&#34;https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/&#34;&gt;Development Guide&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;h2 id=&#34;preliminary-setup&#34;&gt;Preliminary Setup&lt;/h2&gt;&#xA;&lt;p&gt;Manual installation has several prerequisites:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Poppler Utils for PDF processing&lt;/li&gt;&#xA;&lt;li&gt;OpenJPEG 2 + command-line tools for JP2 generation&lt;/li&gt;&#xA;&lt;li&gt;GhostScript&lt;/li&gt;&#xA;&lt;li&gt;GraphicsMagick&lt;/li&gt;&#xA;&lt;li&gt;MariaDB&lt;/li&gt;&#xA;&lt;li&gt;A IIIF server capable of handling tiled JP2 files without a ton of overhead (e.g.,&#xA;&lt;a href=&#34;https://github.com/uoregon-libraries/rais-image-server&#34;&gt;RAIS&lt;/a&gt;)&lt;/li&gt;&#xA;&lt;li&gt;Apache/nginx for authentication as well as proxying to NCA and the IIIF server&lt;/li&gt;&#xA;&lt;li&gt;Two running &lt;a href=&#34;https://github.com/open-oni/open-oni&#34;&gt;Open ONI&lt;/a&gt; applications: staging and production.&lt;/li&gt;&#xA;&lt;li&gt;An &lt;a href=&#34;https://github.com/open-oni/oni-agent&#34;&gt;ONI Agent&lt;/a&gt; (at least v1.7.0) must be set up for each ONI instance&#xA;in order to automate some of the functionality from NCA to ONI. The NCA&#xA;server needs to be able to connect to the ONI Agent, but the agent&amp;rsquo;s ports&#xA;should not be open to any other traffic.&#xA;&lt;ul&gt;&#xA;&lt;li&gt;In our setup, we have an internal-network-only port for the agents, and&#xA;they run using systemd so that they start on reboot and we can specify&#xA;their settings directly in the systemd unit&amp;rsquo;s environment. The ONI Agent&#xA;README should be sufficient to get this working.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;&lt;strong&gt;Please note&lt;/strong&gt;: The easiest way to get a quick demo / test setup of NCA is via&#xA;our Docker configuration / setup, and using the dummy ONI Agent set up in&#xA;docker compose builds:&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Users</title>
-      <link>https://uoregon-libraries.github.io/newspaper-curation-app/setup/user-setup/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://uoregon-libraries.github.io/newspaper-curation-app/setup/user-setup/</guid>
-      <description>&lt;h2 id=&#34;create-a-sysop&#34;&gt;Create a SysOp&lt;/h2&gt;&#xA;&lt;p&gt;A SysOp, or System Operator, is a privileged user with access to do anything in&#xA;NCA. All installations will require at least one of these just to get set up,&#xA;and most likely a dev or system administrator will need this role on an ongoing&#xA;basis.&lt;/p&gt;&#xA;&lt;p&gt;To get the first sysop, follow the installation and configuration instructions,&#xA;and then start the server in debug mode:&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;./bin/server -c ./settings --debug&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Debug, among other things, lets you fake a login via&#xA;&lt;code&gt;http://your.site/users?debuguser=&amp;lt;user&amp;gt;&lt;/code&gt;. NCA by default starts with a user&#xA;named &amp;ldquo;sysop&amp;rdquo; with the sysop privileges. Simply replace &lt;code&gt;&amp;lt;user&amp;gt;&lt;/code&gt; with &lt;code&gt;sysop&lt;/code&gt;&#xA;and you&amp;rsquo;ll have full control of NCA.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Onboarding A Publisher</title>
-      <link>https://uoregon-libraries.github.io/newspaper-curation-app/setup/creating-publishers/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://uoregon-libraries.github.io/newspaper-curation-app/setup/creating-publishers/</guid>
-      <description>&lt;p&gt;Creating a publisher in NCA, at least for UO, requires several manual processes&#xA;take place:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Upload a MARC record for the title, and then edit them to provide SFTP&#xA;credentials.&lt;/li&gt;&#xA;&lt;li&gt;Set up a user for sftp access if you aren&amp;rsquo;t using the SFTPGo integration (but&#xA;you really should, it&amp;rsquo;s way easier)&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
-    </item>
-    <item>
-      <title>SFTPGo Integration</title>
-      <link>https://uoregon-libraries.github.io/newspaper-curation-app/setup/sftpgo-integration/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://uoregon-libraries.github.io/newspaper-curation-app/setup/sftpgo-integration/</guid>
-      <description>&lt;p&gt;&lt;a href=&#34;https://github.com/drakkan/sftpgo&#34;&gt;SFTPGo&lt;/a&gt; is an sftp server that exposes APIs&#xA;and a web interface for administration tasks. We&amp;rsquo;ve chosen to integrate NCA&#xA;with SFTPGo in order to simplify the process of creating titles for a publisher&#xA;that&amp;rsquo;s uploading newspaper PDFs.&lt;/p&gt;&#xA;&lt;p&gt;If you choose not to use this integration, publisher uploads will have to be&#xA;managed entirely by you (as was the case prior to this integration), and NCA&#xA;will not track SFTP data (which is a change from NCA 3.x and prior).&lt;/p&gt;</description>
-    </item>
-  </channel>
+	<channel>
+		<title>Setup and Installation on Newspaper Curation App</title>
+		<link>https://uoregon-libraries.github.io/newspaper-curation-app/setup/</link>
+		<description>Recent content in Setup and Installation on Newspaper Curation App</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<atom:link href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Services and Apps</title>
+				<link>https://uoregon-libraries.github.io/newspaper-curation-app/setup/services/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://uoregon-libraries.github.io/newspaper-curation-app/setup/services/</guid>
+				<description>&lt;p&gt;You should at least understand everything in this document at a high level&#xA;before moving on to the setup/installation documents, as the NCA suite is a set&#xA;of tools, not a single application that does it all.&lt;/p&gt;&#xA;&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;&#xA;&lt;p&gt;NCA has two key services which you&amp;rsquo;ll have to have running in the background at&#xA;all times, several binaries you&amp;rsquo;ll need to use occasionally for regular tasks,&#xA;and of course the various external services (such as a IIIF server, SFTP&#xA;server, MySQL / MariaDB, Apache / nginx, Open ONI and the ONI Agent, etc.).&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Server Setup</title>
+				<link>https://uoregon-libraries.github.io/newspaper-curation-app/setup/server-setup/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://uoregon-libraries.github.io/newspaper-curation-app/setup/server-setup/</guid>
+				<description>&lt;h2 id=&#34;human-requirements&#34;&gt;Human Requirements&lt;/h2&gt;&#xA;&lt;p&gt;Unfortunately, this process is still technical enough that you will need a&#xA;devops person to at least get the system set up for processing. You&amp;rsquo;ll also&#xA;need people who can reorder PDF pages (if necessary) as well as people who can&#xA;enter and review newspaper issue metadata.&lt;/p&gt;&#xA;&lt;p&gt;Somebody will want to monitor the output from the various automated processes,&#xA;such as QCing generated batches on a staging server prior to loading in&#xA;production, as there is still a great deal of room for human error.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Installation</title>
+				<link>https://uoregon-libraries.github.io/newspaper-curation-app/setup/installation/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://uoregon-libraries.github.io/newspaper-curation-app/setup/installation/</guid>
+				<description>&lt;h2 id=&#34;development&#34;&gt;Development&lt;/h2&gt;&#xA;&lt;p&gt;If you&amp;rsquo;re developing on NCA, installation will differ from standing up a&#xA;production server. Please see our &lt;a href=&#34;https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/&#34;&gt;Development Guide&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;h2 id=&#34;compose&#34;&gt;Compose&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;Please note&lt;/strong&gt;: NCA has a container setup (podman compose) that runs the&#xA;whole suite, including a pair of demo ONI stacks for NCA to load batches into.&#xA;It&amp;rsquo;s how we develop NCA, and it&amp;rsquo;s built to run production as well, though we&#xA;haven&amp;rsquo;t moved our own production systems to it yet. See&#xA;&lt;a href=&#34;https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/&#34;&gt;Containers&lt;/a&gt; for details, and the &lt;a href=&#34;https://github.com/uoregon-libraries/newspaper-curation-app/blob/main/compose.yml&#34;&gt;compose.yml&lt;/a&gt; and&#xA;&lt;a href=&#34;https://github.com/uoregon-libraries/newspaper-curation-app/tree/main/docker&#34;&gt;docker directory&lt;/a&gt; on GitHub.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Containers</title>
+				<link>https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/</guid>
+				<description>&lt;p&gt;NCA&amp;rsquo;s compose setup runs the whole suite in containers. All dev is&#xA;containerized (see the &lt;a href=&#34;https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/&#34;&gt;Developer&amp;rsquo;s Guide&lt;/a&gt; for dev-specific setup),&#xA;and production will be, too. Eventually.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;We haven&amp;rsquo;t moved our own production systems to this setup yet.&lt;/strong&gt; It&amp;rsquo;s&#xA;designed with production in mind, but treat this page as a starting point!&#xA;These docs were AI-generated and haven&amp;rsquo;t been used by us yet to know what to&#xA;trim or rewrite.&lt;/p&gt;&#xA;&lt;h2 id=&#34;requirements&#34;&gt;Requirements&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Rootless &lt;a href=&#34;https://podman.io/&#34;&gt;Podman&lt;/a&gt; and&#xA;&lt;a href=&#34;https://github.com/containers/podman-compose&#34;&gt;podman-compose&lt;/a&gt;. The setup&#xA;is built for podman (the systemd unit, &lt;code&gt;scripts/compose&lt;/code&gt;, and the log files&#xA;below all assume it), so Docker isn&amp;rsquo;t supported.&lt;/li&gt;&#xA;&lt;li&gt;Two &lt;a href=&#34;https://github.com/open-oni/open-oni&#34;&gt;Open ONI&lt;/a&gt; sites (staging and production), each with an &lt;a href=&#34;https://github.com/open-oni/oni-agent&#34;&gt;ONI&#xA;Agent&lt;/a&gt; the NCA host can reach&lt;/li&gt;&#xA;&lt;li&gt;An authenticating proxy (e.g., Apache) in front of the stack. See&#xA;&lt;a href=&#34;../newspaper-curation-app/setup/containers/#security&#34;&gt;Security&lt;/a&gt;.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;how-its-put-together&#34;&gt;How it&amp;rsquo;s put together&lt;/h2&gt;&#xA;&lt;p&gt;Services in the core stack (what production runs):&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Users</title>
+				<link>https://uoregon-libraries.github.io/newspaper-curation-app/setup/user-setup/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://uoregon-libraries.github.io/newspaper-curation-app/setup/user-setup/</guid>
+				<description>&lt;h2 id=&#34;create-a-sysop&#34;&gt;Create a SysOp&lt;/h2&gt;&#xA;&lt;p&gt;A SysOp, or System Operator, is a privileged user with access to do anything in&#xA;NCA. All installations will require at least one of these just to get set up,&#xA;and most likely a dev or system administrator will need this role on an ongoing&#xA;basis.&lt;/p&gt;&#xA;&lt;p&gt;To get the first sysop, follow the installation and configuration instructions,&#xA;and then start the server in debug mode:&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;./bin/server -c ./settings --debug&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Debug, among other things, lets you fake a login via&#xA;&lt;code&gt;http://your.site/users?debuguser=&amp;lt;user&amp;gt;&lt;/code&gt;. NCA by default starts with a user&#xA;named &amp;ldquo;sysop&amp;rdquo; with the sysop privileges. Simply replace &lt;code&gt;&amp;lt;user&amp;gt;&lt;/code&gt; with &lt;code&gt;sysop&lt;/code&gt;&#xA;and you&amp;rsquo;ll have full control of NCA.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Onboarding A Publisher</title>
+				<link>https://uoregon-libraries.github.io/newspaper-curation-app/setup/creating-publishers/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://uoregon-libraries.github.io/newspaper-curation-app/setup/creating-publishers/</guid>
+				<description>&lt;p&gt;Creating a publisher in NCA, at least for UO, requires several manual processes&#xA;take place:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;See our &lt;a href=&#34;https://uoregon-libraries.github.io/newspaper-curation-app/workflow/adding-titles/&#34;&gt;Adding Titles&lt;/a&gt; documentation for getting a title into NCA and&#xA;your ONI instances, as the process differs depending on whether your titles&#39;&#xA;records already exist.&lt;/li&gt;&#xA;&lt;li&gt;Set up a user for sftp access if you aren&amp;rsquo;t using the SFTPGo integration (but&#xA;you really should, it&amp;rsquo;s way easier).&lt;/li&gt;&#xA;&lt;li&gt;Get SFTP credentials to your publisher, and make sure they&amp;rsquo;re aware of any&#xA;regular maintenance windows you might need on your SFTP server. Broken&#xA;uploads can be a pain to fix!&lt;/li&gt;&#xA;&lt;li&gt;Familiarize yourself &lt;em&gt;and your publishers&lt;/em&gt; with &lt;a href=&#34;https://uoregon-libraries.github.io/newspaper-curation-app/specs/upload-specs/&#34;&gt;the upload specs&lt;/a&gt;,&#xA;particularly for born-digital content.&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+			</item>
+			<item>
+				<title>SFTPGo Integration</title>
+				<link>https://uoregon-libraries.github.io/newspaper-curation-app/setup/sftpgo-integration/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://uoregon-libraries.github.io/newspaper-curation-app/setup/sftpgo-integration/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;https://github.com/drakkan/sftpgo&#34;&gt;SFTPGo&lt;/a&gt; is an sftp server that exposes APIs&#xA;and a web interface for administration tasks. We&amp;rsquo;ve chosen to integrate NCA&#xA;with SFTPGo in order to simplify the process of creating titles for a publisher&#xA;that&amp;rsquo;s uploading newspaper PDFs.&lt;/p&gt;&#xA;&lt;p&gt;If you choose not to use this integration, publisher uploads will have to be&#xA;managed entirely by you (as was the case prior to this integration), and NCA&#xA;will not track SFTP data (which is a change from NCA 3.x and prior).&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

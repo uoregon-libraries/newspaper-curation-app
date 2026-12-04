@@ -44,6 +44,22 @@ ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 CMD ["server"]
 
 ###
+# NCA's version string, from "git describe". .git comes in through the "git"
+# build context (compose.yml's additional_contexts, or "podman build
+# --build-context git=.git"), and is bind-mounted only for this one step, so it
+# never lands in a layer. It's a stage of its own because any change to .git,
+# even a "git add", invalidates a step that mounts it: this way "build" only
+# reruns when the version itself changes.
+#
+# "git describe" needs history and tags (e.g., not a shallow CI checkout), and
+# .git has to be a directory, so a linked worktree can't build this target.
+###
+FROM go AS version
+
+RUN --mount=type=bind,from=git,target=/git \
+    (git -c safe.directory='*' --git-dir=/git describe --tags 2>/dev/null || echo unknown) > /version
+
+###
 # Compile all NCA binaries
 ###
 FROM go AS build
@@ -60,11 +76,11 @@ COPY ./internal ./internal
 COPY ./src ./src
 
 # Static binaries: the runtime image's libc isn't the build image's libc.
-# BUILD is NCA's version string (the Makefile normally gets it from git, which
-# isn't in the build context).
-ARG NCA_VERSION=unknown
+# BUILD is NCA's version string (the Makefile normally runs "git describe"
+# itself, but there's no .git in this stage).
+COPY --from=version /version ./
 ENV CGO_ENABLED=0
-RUN make fast BUILD=$NCA_VERSION
+RUN make fast BUILD="$(cat version)"
 
 ###
 # Dev: production's runtime plus Go, git, and make. The source isn't copied

@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Add Configuration Settings - Newspaper Curation App</title>
 <meta name="description" content="Adding a new configuration setting">
-<meta name="generator" content="Hugo 0.147.5">
+<meta name="generator" content="Hugo 0.171.0">
 <link rel="canonical" href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-howto/add-config-items/">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/theme.css">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/chroma.css">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/treeview-navigation.css">
 <script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/headerlink.js"></script>
 <script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/treeview-navigation.js"></script><meta property="og:url" content="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-howto/add-config-items/">
-  <meta property="og:site_name" content="Newspaper Curation App">
-  <meta property="og:title" content="Add Configuration Settings">
-  <meta property="og:description" content="Adding a new configuration setting">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="contributing">
+	<meta property="og:site_name" content="Newspaper Curation App">
+	<meta property="og:title" content="Add Configuration Settings">
+	<meta property="og:description" content="Adding a new configuration setting">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="contributing">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Add Configuration Settings">
-  <meta name="twitter:description" content="Adding a new configuration setting">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Add Configuration Settings">
+	<meta name="twitter:description" content="Adding a new configuration setting">
 
-  <meta itemprop="name" content="Add Configuration Settings">
-  <meta itemprop="description" content="Adding a new configuration setting">
-  <meta itemprop="wordCount" content="266"></head>
+	<meta itemprop="name" content="Add Configuration Settings">
+	<meta itemprop="description" content="Adding a new configuration setting">
+	<meta itemprop="wordCount" content="423"></head>
 <body>
   <div class="container"><div class="skip"><a href="#maincontent">Skip to main content</a></div>
 <header>
@@ -74,6 +74,14 @@
         href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/installation/"
         >
         <span class="label">Installation
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/"
+        >
+        <span class="label">Containers
         </span>
       </a></li>
   <li role="none">
@@ -185,14 +193,6 @@
   <li role="none">
       <a
         role="treeitem"
-        href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/fixing-live-batches/"
-        >
-        <span class="label">Replacing Live Issues
-        </span>
-      </a></li>
-  <li role="none">
-      <a
-        role="treeitem"
         href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/undo-batch-golive/"
         >
         <span class="label">&#34;Un-push&#34; Batch From Production
@@ -217,14 +217,6 @@
         href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/"
         >
         <span class="label">Developer&#39;s Guide
-        </span>
-      </a></li>
-  <li role="none">
-      <a
-        role="treeitem"
-        href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/not-compiling-locally/"
-        >
-        <span class="label">Not Compiling Locally
         </span>
       </a></li>
   <li role="none">
@@ -311,15 +303,32 @@ setting uses <code>type:&quot;url&quot;</code> to specify that the value <em>mus
 the raw setting and set the config field accordingly.</li>
 <li>Open <code>settings-example</code> and add the setting with some documentation
 (bash-style comments) explaning what it does and how it should be used. When
-you can, make sure the default &ldquo;just works&rdquo; with a standard docker setup.</li>
+you can, make sure the default &ldquo;just works&rdquo; in the container setup.</li>
+</ul>
+<p>If a setting could differ between <em>containerized</em> environments, expose it to
+the containers. Deciding what might differ can be tricky, but most settings can
+differ. The ones that can&rsquo;t are things that we bake into the compose stack:
+paths to binaries, hostnames, etc. Those need to be configurable on VMs, but
+within containers we can hard-code them since the stack is wrapping up the
+internal network and tooling.</p>
+<p>When a new setting needs to be exposed:</p>
+<ul>
+<li>Add an <code>NCA_&lt;SETTING&gt;</code> entry to <code>x-nca-env</code> in <code>compose.yml</code>,
+interpolated from a variable documented in <code>.env.example</code></li>
+<li>In most cases, make the setting required, e.g., <code>${X:?X must be set}</code>. We
+only want defaults when the default is far and away the most common option,
+or adds some safety to a production stack. e.g., <code>NCA_DEBUG</code> makes sense to
+always be off so somebody has to make a choice to turn it on.</li>
 </ul>
 <p>Notes:</p>
 <ul>
 <li>If you need more validation than what is provided, you can add that to the
 <code>Parse()</code> function. <code>MinimumIssuePages</code>, for instance, ensures it&rsquo;s always at
 least 1.</li>
-<li>If you add a workflow path, you may need to alter <a href="https://github.com/uoregon-libraries/newspaper-curation-app/blob/main/test/copy-sources.go"><code>test/copy-sources.go</code></a>
-in order to automatically create that path for testing.</li>
+<li>If you add a workflow path, add it to <code>emptyWorkflowDirs</code> in
+<a href="https://github.com/uoregon-libraries/newspaper-curation-app/blob/main/test/harness/sources.go"><code>test/harness/sources.go</code></a>, so loading test issues empties it. Give its
+setting the <code>path,create</code> type, like the other workflow paths, so NCA creates
+the directory.</li>
 </ul>
 <nav class="pagination" aria-label="Pagination">
 

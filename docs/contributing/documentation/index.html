@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Contributing to Documentation - Newspaper Curation App</title>
 <meta name="description" content="How to help with NCA&#39;s docs">
-<meta name="generator" content="Hugo 0.147.5">
+<meta name="generator" content="Hugo 0.171.0">
 <link rel="canonical" href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/documentation/">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/theme.css">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/chroma.css">
 <link rel="stylesheet" href="https://uoregon-libraries.github.io/newspaper-curation-app/css/treeview-navigation.css">
 <script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/headerlink.js"></script>
 <script src="https://uoregon-libraries.github.io/newspaper-curation-app/js/treeview-navigation.js"></script><meta property="og:url" content="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/documentation/">
-  <meta property="og:site_name" content="Newspaper Curation App">
-  <meta property="og:title" content="Contributing to Documentation">
-  <meta property="og:description" content="How to help with NCA&#39;s docs">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="contributing">
+	<meta property="og:site_name" content="Newspaper Curation App">
+	<meta property="og:title" content="Contributing to Documentation">
+	<meta property="og:description" content="How to help with NCA&#39;s docs">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="contributing">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Contributing to Documentation">
-  <meta name="twitter:description" content="How to help with NCA&#39;s docs">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Contributing to Documentation">
+	<meta name="twitter:description" content="How to help with NCA&#39;s docs">
 
-  <meta itemprop="name" content="Contributing to Documentation">
-  <meta itemprop="description" content="How to help with NCA&#39;s docs">
-  <meta itemprop="wordCount" content="836"></head>
+	<meta itemprop="name" content="Contributing to Documentation">
+	<meta itemprop="description" content="How to help with NCA&#39;s docs">
+	<meta itemprop="wordCount" content="836"></head>
 <body>
   <div class="container"><div class="skip"><a href="#maincontent">Skip to main content</a></div>
 <header>
@@ -74,6 +74,14 @@
         href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/installation/"
         >
         <span class="label">Installation
+        </span>
+      </a></li>
+  <li role="none">
+      <a
+        role="treeitem"
+        href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/containers/"
+        >
+        <span class="label">Containers
         </span>
       </a></li>
   <li role="none">
@@ -185,14 +193,6 @@
   <li role="none">
       <a
         role="treeitem"
-        href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/fixing-live-batches/"
-        >
-        <span class="label">Replacing Live Issues
-        </span>
-      </a></li>
-  <li role="none">
-      <a
-        role="treeitem"
         href="https://uoregon-libraries.github.io/newspaper-curation-app/workflow/undo-batch-golive/"
         >
         <span class="label">&#34;Un-push&#34; Batch From Production
@@ -217,14 +217,6 @@
         href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/"
         >
         <span class="label">Developer&#39;s Guide
-        </span>
-      </a></li>
-  <li role="none">
-      <a
-        role="treeitem"
-        href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/not-compiling-locally/"
-        >
-        <span class="label">Not Compiling Locally
         </span>
       </a></li>
   <li role="none">
@@ -354,11 +346,11 @@ give a clear error if you use an invalid ref, but won&rsquo;t detect invalid
 hard-coded links.</p>
 <p>You only have to specify the full path in a &ldquo;ref&rdquo; shortcode if you&rsquo;re linking
 to a document in a different subdirectory. Since this page is part of the
-&ldquo;contributing&rdquo; section, let&rsquo;s link to the <a href="https://gohugo.io/">Testing</a> guide.</p>
+&ldquo;contributing&rdquo; section, let&rsquo;s link to the <a href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/testing/">Testing</a> guide.</p>
 <p>That paragraph, and the link destination, were created as such:</p>
 <pre tabindex="0"><code>You only have to specify the full path in a &#34;ref&#34; shortcode if you&#39;re linking
 to a document in a different subdirectory. Since this page is part of the
-&#34;contributing&#34; section, let&#39;s link to the [Testing][1] guide.
+&#34;contributing&#34; section, let&#39;s link to the [Testing][4] guide.
 
 [4]: &lt;{{% ref &#34;testing&#34; %}}&gt;
 </code></pre><p>This time we&rsquo;ll link to a page outside &ldquo;contributing&rdquo;: <a href="https://uoregon-libraries.github.io/newspaper-curation-app/setup/services/">Services</a>.</p>
@@ -366,14 +358,14 @@ to a document in a different subdirectory. Since this page is part of the
 
 [5]: &lt;https://uoregon-libraries.github.io/newspaper-curation-app/setup/services/&gt;
 </code></pre><p>To link to an external page that isn&rsquo;t part of the documentation, you would
-simply provide an absolute URL. For example, here&rsquo;s <a href="https://www.bing.com/search?form=MOZLBR&amp;pc=MOZI&amp;q=cat+images">a bunch of cat images</a>.</p>
+simply provide an absolute URL. For example, here&rsquo;s <a href="https://www.bing.com/search?form=MOZLBR&amp;pc=MOZI&amp;q=cat&#43;images">a bunch of cat images</a>.</p>
 <pre tabindex="0"><code>To link to an external page that isn&#39;t part of the documentation, you would
 simply provide an absolute URL. For example, here&#39;s [a bunch of cat images][6].
 
 [6]: &lt;https://www.bing.com/search?form=MOZLBR&amp;pc=MOZI&amp;q=cat+images&gt;
 </code></pre><nav class="pagination" aria-label="Pagination">
 
-  <a class="nav nav-prev" href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/not-compiling-locally/">← Prev - Not Compiling Locally</a>
+  <a class="nav nav-prev" href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/dev-guide/">← Prev - Developer&#39;s Guide</a>
 
   <a class="nav nav-next" href="https://uoregon-libraries.github.io/newspaper-curation-app/contributing/testing/">Next - Testing →</a></nav>
 <footer><p class="powered">Powered by <a href="https://gohugo.io">Hugo</a>.
